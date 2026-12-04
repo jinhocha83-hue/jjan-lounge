@@ -142,6 +142,7 @@ QR 링크가 없는 기본 주소로 열면 **항상 새 방**이 개설됩니�
 - QR 초대 링크(`#room=JJAN-QN4T&pin=0841`) → 🙋 게스트로 입장, 방장 폰 참여 인원 1→2명, 다른 방(`JJAN-LHQP`)은 1명 유지
 - Firebase `/jjan_rooms` 확인: `JJAN-QN4T_0841` · `JJAN-LHQP_3395` · `JJAN-HKF6_5805` 각각 독립 저장, 서로 간섭 없음
 - 게스트 새로고침 → 같은 방·게스트 유지 / 방장 새로고침 → 같은 방·참가자 2명 유지
+- 실시간 동기화 페치에 8초 타임아웃 추가: 응답이 끊긴 주소로 바꿔 확인 → `FB.busy` 가 영구 고착하지 않고 `응답 지연(8초 초과)` 기록 후 다음 주기에 재시도
 - 스크린샷: `screenshots/29_host_new_room.png`, `30_guest_entry.png`, `31_host_room_with_guest.png`, `32_guest_joined.png`, `33_fresh_room_toast.png`
 
 ## 검증 (2026-12-04, v2 — 손맛·현장감 업그레이드)
