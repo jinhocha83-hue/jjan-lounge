@@ -149,6 +149,59 @@ button{cursor:pointer}
 .emojibtn.sel{border-color:rgba(245,158,11,.75);background:rgba(245,158,11,.16);box-shadow:0 0 0 3px rgba(245,158,11,.1)}
 .emojibtn:active{transform:scale(.92)}
 
+/* ---------- role banner ---------- */
+.rolebanner{margin:10px 14px 0;padding:12px;border-radius:18px;border:1px solid rgba(245,158,11,.28);
+  background:radial-gradient(440px 200px at 92% -30%,rgba(245,158,11,.2),transparent 62%),linear-gradient(160deg,rgba(33,40,61,.94),rgba(19,24,39,.95));
+  box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.rolebanner.guest{border-color:rgba(56,189,248,.28);
+  background:radial-gradient(440px 200px at 92% -30%,rgba(56,189,248,.16),transparent 62%),linear-gradient(160deg,rgba(30,38,58,.94),rgba(19,24,39,.95))}
+.rb-top{display:flex;align-items:center;gap:8px}
+.rolebadge{font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:999px;white-space:nowrap;color:#241503;
+  background:linear-gradient(135deg,#FBBF24,#F59E0B);box-shadow:0 4px 14px rgba(245,158,11,.28)}
+.rolebanner.guest .rolebadge{background:linear-gradient(135deg,#7DD3FC,#38BDF8);color:#041926;box-shadow:0 4px 14px rgba(56,189,248,.28)}
+.rb-room{font-size:13px;font-weight:900;letter-spacing:.7px;color:#FFF7E6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rb-top .conn{margin-left:auto;flex-shrink:0}
+.rb-count{font-size:11.5px;color:#CBD5E1;font-weight:700;margin-top:7px}
+.rb-count b{color:#FDE68A;font-weight:900}
+.rb-me{display:flex;align-items:center;gap:8px;margin-top:8px}
+.mechip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  border-radius:999px;padding:7px 11px;color:#E2E8F0;font-size:12px;font-weight:800;max-width:54%;min-height:34px}
+.mechip:active{transform:scale(.96)}
+.mechip .e{font-size:15px;line-height:1}
+.mechip .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mechip .pencil{opacity:.6;font-size:10px}
+.aichip{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:11px;font-weight:800;color:#CBD5E1;cursor:pointer;white-space:nowrap;position:relative}
+.aichip input{position:absolute;opacity:0;width:0;height:0}
+.aichip .sw{width:36px;height:21px;border-radius:99px;background:#334155;position:relative;transition:background .18s;flex-shrink:0}
+.aichip .sw:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .18s}
+.aichip input:checked + .sw{background:var(--emerald)}
+.aichip input:checked + .sw:after{transform:translateX(15px)}
+.meeditor{margin-top:9px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+
+/* ---------- guest gate ---------- */
+.gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(700px 420px at 20% -10%,rgba(245,158,11,.16),transparent 60%),
+  radial-gradient(600px 400px at 90% 10%,rgba(251,113,133,.12),transparent 60%),#0B0E17;overflow-y:auto}
+.gatecard{width:100%;max-width:420px;background:#141A2B;border:1px solid var(--line2);border-radius:22px;
+  padding:20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .28s ease}
+.gate-emoji{font-size:42px;text-align:center;line-height:1;filter:drop-shadow(0 8px 22px rgba(245,158,11,.4))}
+.gatecard h1{font-size:19px;font-weight:900;letter-spacing:-.6px;text-align:center;margin:12px 0 5px}
+.gate-room{text-align:center;font-size:13.5px;font-weight:900;color:#FDE68A;letter-spacing:.8px;margin:0 0 6px}
+.gatecard .hint{text-align:center}
+.gatecard .emojigrid{margin-top:12px}
+.gatecard .row{margin-top:8px}
+#gateEnter{margin-top:12px}
+.gate-spinner{width:32px;height:32px;border-radius:50%;border:3px solid rgba(245,158,11,.22);border-top-color:#F59E0B;margin:12px auto 0;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- settings modal ---------- */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:12.5px;font-weight:800;color:#CBD5E1}
+details.adv{border:1px solid var(--line);border-radius:13px;padding:0 11px;background:rgba(8,11,20,.4)}
+details.adv summary{cursor:pointer;font-size:12px;font-weight:800;color:#9BAAC1;padding:11px 0;list-style:none}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv[open] summary{color:#FDE68A}
+details.adv .advbody{padding:2px 0 12px;display:flex;flex-direction:column;gap:8px}
+
 /* ---------- games hub ---------- */
 .modecard{background:linear-gradient(165deg,rgba(29,36,55,.95),rgba(18,23,38,.95))}
 .segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(8,11,20,.6);border:1px solid var(--line);border-radius:13px;padding:4px}
@@ -348,90 +401,75 @@ body.modal-open .toast-wrap{bottom:auto;top:calc(80px + env(safe-area-inset-top,
     <div class="hdr-row1">
       <div class="brand"><span class="be">🍻</span><span class="bt">짠! 라운지</span><span class="bd">3040</span></div>
       <div class="hdr-actions">
-        <button class="iconbtn" id="btnConnect" title="실시간 연동" aria-label="실시간 연동">☁️</button>
-        <button class="iconbtn" id="btnQR" title="QR 초대" aria-label="QR 초대" style="font-size:12px;font-weight:900;letter-spacing:.5px">QR</button>
+        <button class="iconbtn hidden" id="btnSettings" title="방장 설정" aria-label="방장 설정">⚙️</button>
         <button class="iconbtn" id="btnMute" title="음소거" aria-label="음소거">🔊</button>
       </div>
     </div>
-    <button class="roompill" id="roomPill" title="방 정보">
-      <span>🔒</span><span>비공개 방</span>
-      <b id="roomCode">JJAN-0000</b><span class="sep">·</span><span>PIN <b id="pinCode">0000</b></span>
-      <span class="grow"></span>
-      <span class="conn off" id="connBadge"><span class="dot"></span><span id="connText">체험</span></span>
-    </button>
   </header>
 
   <main>
-    <!-- ============ 로비 ============ -->
-    <section id="tab-lobby" class="tabpage">
-      <div class="card hero">
-        <div class="hero-top">
-          <div>
-            <div class="k">비공개 회식 방</div>
-            <div class="hero-code" id="lobbyRoomCode">JJAN-0000</div>
-            <div class="hero-pin">PIN <b id="lobbyPin">0000</b></div>
-          </div>
-          <div class="hero-qr" id="lobbyQRThumb"></div>
-        </div>
-        <div class="hero-btns">
-          <button class="btn btn-amber" id="btnCopyInvite">🔗 초대 링크 복사</button>
-          <button class="btn btn-ghost" id="btnNewRoom">방 코드 변경</button>
-        </div>
-        <p class="hint" style="margin-top:9px">친구는 링크·QR로 바로 입장하거나, 방 코드와 PIN을 입력하면 됩니다. 최대 8명까지.</p>
-        <p class="hint hidden" id="fileHint" style="margin-top:6px;color:#FBBF24">지금은 파일로 열려 있어 링크 초대가 친구 폰에서 열리지 않습니다. GitHub Pages 등에 올린 뒤 사용하세요.</p>
+    <!-- ============ 역할 배너 (방장/게스트) ============ -->
+    <div class="rolebanner" id="roleBanner">
+      <div class="rb-top">
+        <span class="rolebadge" id="roleBadge">👑 방장</span>
+        <span class="rb-room" id="rbRoom">JJAN-0000</span>
+        <span class="conn off" id="connBadge"><span class="dot"></span><span id="connText">연결 중</span></span>
       </div>
+      <div class="rb-count" id="rbCount">현재 <b>1</b>명 참여 중</div>
+      <button class="btn btn-amber btn-lg btn-block" id="btnInviteQR">📱 동료 초대 QR 보기</button>
+      <div class="rb-me">
+        <button class="mechip" id="meChip" aria-label="내 닉네임 바꾸기"><span class="e" id="meChipEmoji">🍺</span><span class="n" id="meChipName">나</span><span class="pencil">✏️</span></button>
+        <label class="aichip hidden" id="aiChip"><input type="checkbox" id="aiToggle"><span class="sw"></span><span>🤖 혼자 연습(AI)</span></label>
+      </div>
+      <div class="meeditor hidden" id="meEditor">
+        <div class="emojigrid" id="meEmojiGrid"></div>
+        <div class="row">
+          <input id="meName" class="input" maxlength="12" placeholder="내 닉네임 (최대 12자)" autocomplete="off">
+          <button class="btn btn-amber" id="meSave" style="flex-shrink:0">저장</button>
+        </div>
+      </div>
+      <p class="hint hidden" id="fileHint" style="margin-top:8px;color:#FBBF24">지금은 파일로 열려 있어 초대 링크가 친구 폰에서 열리지 않습니다. 배포한 주소로 접속해 주세요.</p>
+    </div>
 
+    <!-- ============ 게임 12종 ============ -->
+    <section id="tab-games" class="tabpage">
+      <div class="card">
+        <div class="card-head">
+          <h2>🎮 게임 12종</h2>
+          <span class="pill amber" id="playPill">🟢 실시간 연결됨</span>
+        </div>
+        <div class="quickrow">
+          <button class="btn btn-ghost" id="btnNickQR">🏷 내 닉네임</button>
+          <button class="btn btn-rose" id="btnRandomGame">🎰 랜덤 게임 GO!</button>
+        </div>
+        <p class="hint" id="modeHint" style="margin-top:9px">친구는 위의 초대 QR을 찍어 들어옵니다. 각자 폰에서 점수가 실시간으로 모여요.</p>
+      </div>
+      <div class="filterbar" id="filterBar"></div>
+      <div id="gameSections"></div>
+    </section>
+
+    <!-- ============ 참가자 ============ -->
+    <section id="tab-lobby" class="tabpage hidden">
       <div class="card">
         <div class="card-head">
           <h2>👥 참가자 <span class="pill amber" id="playerCount">1/8</span></h2>
-          <button class="btn btn-ghost btn-mini" id="btnQuick4">직장인 4인 빠른 세팅</button>
+          <button class="btn btn-ghost btn-mini hostonly" id="btnQuick4">직장인 4인 빠른 세팅</button>
         </div>
         <div class="playerlist" id="playerList"></div>
-        <label class="switchrow"><span>🤖 AI 동료 자동 추가 (빈자리 채우기)</span><input type="checkbox" id="aiToggle" checked><span class="sw"></span></label>
+        <p class="hint hostonly" style="margin-top:9px">친구는 <b>📱 동료 초대 QR</b>을 찍으면 바로 이 방으로 들어옵니다.</p>
+        <p class="hint guestonly hidden" style="margin-top:9px">점수는 방장이 시상식에서 확정하면 순위에 반영됩니다.</p>
       </div>
 
-      <div class="card">
-        <div class="card-head"><h2>➕ 참가자 추가</h2><span class="pill" id="selectedEmojiLabel">🍺</span></div>
+      <div class="card hostonly">
+        <div class="card-head"><h2>➕ 이 폰에서 같이 하는 사람</h2><span class="pill" id="selectedEmojiLabel">🍺</span></div>
         <div class="emojigrid" id="emojiPicker"></div>
         <div class="row">
           <input id="nickInput" class="input" maxlength="12" placeholder="닉네임 (최대 12자)" autocomplete="off">
           <button id="btnDice" class="btn btn-ghost" style="width:52px;padding:0;flex-shrink:0" title="랜덤 직장인 닉네임" aria-label="랜덤 닉네임">🎲</button>
         </div>
         <button id="btnAddPlayer" class="btn btn-emerald btn-block" style="margin-top:8px">참가자 추가</button>
-        <div class="hint" style="margin-top:8px">이 기기에서 같이 하는 사람을 추가하세요. 각자 폰으로 접속하면 자동으로 합류합니다.</div>
+        <p class="hint" style="margin-top:8px">한 기기를 돌려쓰는 사람을 추가할 때 쓰세요.</p>
       </div>
-
-      <div class="card">
-        <div class="card-head"><h2>🚪 다른 방 입장</h2></div>
-        <div class="row2">
-          <input id="joinRoom" class="input" placeholder="방 코드 (JJAN-XXXX)" autocomplete="off" autocapitalize="characters">
-          <input id="joinPin" class="input" inputmode="numeric" maxlength="4" placeholder="PIN 4자리" autocomplete="off">
-        </div>
-        <input id="joinDb" class="input" placeholder="(선택) Firebase DB URL — 초대 링크엔 자동 포함" autocomplete="off">
-        <button id="btnJoin" class="btn btn-sky btn-block" style="margin-top:8px">입장하기</button>
-      </div>
-    </section>
-
-    <!-- ============ 게임 12종 ============ -->
-    <section id="tab-games" class="tabpage hidden">
-      <div class="card modecard">
-        <div class="card-head">
-          <h2>🎮 게임 12종</h2>
-          <span class="pill amber" id="modePill">체험 모드</span>
-        </div>
-        <div class="segmented" id="modeSwitch">
-          <button data-mode="sim">🎮 체험</button>
-          <button data-mode="firebase">☁️ 실시간</button>
-          <button data-mode="local">📱 한 폰</button>
-        </div>
-        <div class="quickrow">
-          <button class="btn btn-ghost btn-mini" id="btnNickQR">🏷 닉네임·QR</button>
-          <button class="btn btn-rose btn-mini" id="btnRandomGame">🎰 랜덤 게임 GO!</button>
-        </div>
-        <p class="hint" id="modeHint" style="margin-top:9px">동료들이 자동으로 참여해 실시간처럼 점수가 채워집니다. Firebase를 연결하면 각자 폰으로 진짜 대결!</p>
-      </div>
-      <div class="filterbar" id="filterBar"></div>
-      <div id="gameSections"></div>
     </section>
 
     <!-- ============ 종합 순위 ============ -->
@@ -441,10 +479,38 @@ body.modal-open .toast-wrap{bottom:auto;top:calc(80px + env(safe-area-inset-top,
   </main>
 
   <nav class="bottomnav">
-    <button data-tab="lobby"><span class="ni">👥</span><span>QR·참가자</span></button>
     <button data-tab="games" class="active"><span class="ni">🎮</span><span>게임 12종</span></button>
+    <button data-tab="lobby"><span class="ni">👥</span><span id="navPlayers">참가자(1)</span></button>
     <button data-tab="rank"><span class="ni">🏆</span><span>종합 순위</span></button>
   </nav>
+</div>
+
+<!-- 게스트 입장 게이트: QR 초대 링크로만 들어옵니다 -->
+<div id="guestGate" class="gate hidden">
+  <div class="gatecard" id="gateWait">
+    <div class="gate-emoji">🍻</div>
+    <h1>방에 연결하는 중…</h1>
+    <div class="gate-spinner"></div>
+    <p class="hint" id="gateWaitRoom" style="margin-top:8px">잠시만 기다려 주세요</p>
+  </div>
+  <div class="gatecard hidden" id="gateEntry">
+    <div class="gate-emoji">🎉</div>
+    <h1>짠! 라운지에 초대됐어요</h1>
+    <p class="gate-room" id="gateRoom">JJAN-0000</p>
+    <p class="hint">이모지와 닉네임을 고르고 입장하세요.<br>입장하면 바로 게임을 고를 수 있어요.</p>
+    <div class="emojigrid" id="gateEmojiGrid"></div>
+    <div class="row">
+      <input id="gateName" class="input" maxlength="12" placeholder="닉네임 (최대 12자)" autocomplete="off">
+      <button class="btn btn-ghost" id="gateDice" style="width:52px;padding:0;flex-shrink:0" title="랜덤 직장인 닉네임" aria-label="랜덤 닉네임">🎲</button>
+    </div>
+    <button class="btn btn-amber btn-lg btn-block" id="gateEnter">🎉 입장하기</button>
+  </div>
+  <div class="gatecard hidden" id="gateError">
+    <div class="gate-emoji">🙇</div>
+    <h1>방을 찾을 수 없어요</h1>
+    <p class="hint">초대 링크가 만료됐거나 PIN이 달라요.<br>방장에게 <b style="color:#FDE68A">QR 코드를 다시 요청</b>해 주세요.</p>
+    <button class="btn btn-amber btn-block" id="gateRetry" style="margin-top:12px">🔄 다시 확인</button>
+  </div>
 </div>
 
 <!-- 게임 전용 전체 화면 -->
@@ -642,13 +708,30 @@ function newPin() {
 var DEFAULT_DB_URL = 'https://jjan-lounge-default-rtdb.asia-southeast1.firebasedatabase.app';
 function defaultState() {
   return {
-    v: 1, room: newRoomCode(), pin: newPin(),
-    mode: 'firebase', dbUrl: DEFAULT_DB_URL, dbOff: false, muted: false, aiOn: true, filter: 'all',
-    players: [], meId: '', results: {}, timeline: []
+    v: 2, room: newRoomCode(), pin: newPin(),
+    mode: 'firebase', dbUrl: DEFAULT_DB_URL, dbOff: false, muted: false, aiOn: false, filter: 'all',
+    players: [], meId: '', results: {}, timeline: [],
+    role: 'host', guestJoined: false
   };
 }
 
 var S = null;
+
+/* ---------- 역할: 방장(host) / 게스트(guest) ---------- */
+function isGuest() { return !!(S && S.role === 'guest'); }
+function isHost() { return !isGuest(); }
+
+function resetRoomForHost() {
+  S.role = 'host';
+  S.guestJoined = false;
+  S.room = newRoomCode();
+  S.pin = newPin();
+  S.players = [];
+  S.meId = '';
+  S.results = {};
+  S.timeline = [];
+  ensureMe();
+}
 
 function ensureMe() {
   if (!S.meId || !S.players.some(function (p) { return p.id === S.meId; })) {
@@ -673,7 +756,7 @@ function loadState() {
   } catch (e) { st = null; }
   S = defaultState();
   if (st && typeof st === 'object') {
-    ['room', 'pin', 'mode', 'dbUrl', 'dbOff', 'muted', 'aiOn', 'filter', 'meId'].forEach(function (k) {
+    ['room', 'pin', 'mode', 'dbUrl', 'dbOff', 'muted', 'aiOn', 'filter', 'meId', 'role', 'guestJoined'].forEach(function (k) {
       if (st[k] !== undefined) S[k] = st[k];
     });
     if (Array.isArray(st.players)) S.players = st.players.slice(0, 8);
@@ -683,6 +766,8 @@ function loadState() {
   if (!S.room || !/^JJAN-[A-Z0-9]{4}$/.test(S.room)) S.room = newRoomCode();
   if (!S.pin || !/^\d{4}$/.test(S.pin)) S.pin = newPin();
   if (['sim', 'firebase', 'local'].indexOf(S.mode) < 0) S.mode = 'sim';
+  if (S.role !== 'guest' && S.role !== 'host') S.role = 'host';
+  S.guestJoined = !!S.guestJoined;
   /* 기본 DB가 있으면, 사용자가 직접 '해제'하지 않은 한 예전 상태(빈 URL)도 기본 URL로 연결합니다. */
   if (!S.dbUrl && !S.dbOff && DEFAULT_DB_URL) {
     S.dbUrl = DEFAULT_DB_URL;
@@ -693,9 +778,10 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      v: 1, room: S.room, pin: S.pin, mode: S.mode, dbUrl: S.dbUrl, dbOff: !!S.dbOff,
+      v: 2, room: S.room, pin: S.pin, mode: S.mode, dbUrl: S.dbUrl, dbOff: !!S.dbOff,
       muted: S.muted, aiOn: S.aiOn, filter: S.filter, meId: S.meId,
-      players: S.players, results: S.results, timeline: S.timeline
+      players: S.players, results: S.results, timeline: S.timeline,
+      role: S.role, guestJoined: !!S.guestJoined
     }));
   } catch (e) { /* 저장 공간이 없거나 차단된 경우 조용히 무시 */ }
 }
@@ -1052,7 +1138,9 @@ function fbDoc() {
   return {
     room: S.room, pin: S.pin, updatedAt: Date.now(), writer: DEVICE_ID,
     players: S.players.map(function (p) {
-      return { id: p.id, name: p.name, emoji: p.emoji, ai: !!p.ai };
+      var nm = p.name;
+      if (p.mine && nm === '나') nm = isGuest() ? '게스트' : '방장';
+      return { id: p.id, name: nm, emoji: p.emoji, ai: !!p.ai };
     }),
     results: S.results,
     timeline: S.timeline
@@ -1132,7 +1220,11 @@ function fbPull() {
       updateConn();
       if (remote) {
         mergeRemote(remote);
+        if (isGuest()) guestRoomFound();
         if (first) fbPushSoon();
+      } else if (isGuest()) {
+        /* 게스트는 절대 방을 새로 만들지 않습니다. 방이 없으면 초대 코드를 다시 받아야 합니다. */
+        guestRoomMissing();
       } else {
         fbPush();
       }
@@ -1142,6 +1234,7 @@ function fbPull() {
       FB.ok = false;
       FB.lastErr = (e && e.message) || '연결 실패';
       updateConn();
+      if (isGuest() && !GATE.verified) guestRoomMissing();
     });
 }
 function toArr(x) {
@@ -1167,6 +1260,11 @@ function mergeRemote(r, silent) {
         while (S.players.some(function (x) { return x.name === nm; })) { nm = base + ' ' + k; k++; }
         S.players.push({ id: rp.id, name: nm, emoji: rp.emoji || '🍻', mine: false, ai: !!rp.ai });
         changed = true;
+      } else if (!lp.mine) {
+        /* 다른 폰에서 닉네임·이모지를 바꾸면 이쪽 목록도 따라갑니다. */
+        var rn = String(rp.name || '').slice(0, 12);
+        if (rn && rn !== lp.name) { lp.name = rn; changed = true; }
+        if (rp.emoji && rp.emoji !== lp.emoji) { lp.emoji = rp.emoji; changed = true; }
       }
     });
   }
@@ -1224,33 +1322,21 @@ function mergeRemote(r, silent) {
 function updateConn() {
   var badge = $('#connBadge');
   var text = $('#connText');
-  if (!badge || !text) return;
-  badge.classList.remove('off');
-  if (S.mode === 'firebase' && FB.db) {
-    if (FB.ok) { badge.classList.remove('off'); text.textContent = '실시간'; }
-    else { badge.classList.add('off'); text.textContent = '연결중'; }
-  } else if (S.mode === 'local') {
-    badge.classList.add('off'); text.textContent = '한 폰';
-  } else {
-    badge.classList.add('off'); text.textContent = '체험';
+  if (badge && text) {
+    badge.classList.remove('off');
+    if (S.mode === 'firebase' && FB.db) {
+      if (FB.ok) { text.textContent = '실시간 연결됨'; }
+      else { badge.classList.add('off'); text.textContent = '연결 중…'; }
+    } else if (S.mode === 'local') {
+      badge.classList.add('off'); text.textContent = '한 폰 모드';
+    } else {
+      badge.classList.add('off'); text.textContent = '혼자 연습';
+    }
   }
-  var cc = $('#btnConnect');
-  if (cc) cc.classList.toggle('on', !!(S.mode === 'firebase' && FB.ok));
-  /* 연결 상태가 바뀌면 허브의 모드 배지·설명도 같이 새로 고칩니다. */
-  var pill = $('#modePill');
-  if (pill) {
-    pill.textContent = S.mode === 'firebase' ? (FB.ok ? '☁️ 실시간 ON' : '☁️ 연결 대기') : (S.mode === 'local' ? '📱 한 폰 모드' : '🎮 체험 모드');
-  }
+  var pill = $('#playPill');
+  if (pill) pill.textContent = playLabel();
   var hint = $('#modeHint');
-  if (hint) {
-    hint.textContent = S.mode === 'firebase'
-      ? (FB.db
-          ? (FB.ok ? '기본 Firebase에 연결되어 2초마다 동기화합니다. 각자 폰에서 같은 방 코드로 입장하세요.' : 'Firebase에 연결하는 중입니다…')
-          : '☁️ 실시간 연동에서 Firebase DB URL을 넣으면 진짜 실시간 대결이 됩니다.')
-      : (S.mode === 'local'
-        ? '한 기기를 돌려쓰는 모드입니다. 게임마다 차례를 골라 기록합니다.'
-        : '동료들이 자동으로 참여해 실시간처럼 점수가 채워집니다.');
-  }
+  if (hint) hint.textContent = playHint();
 }
 
 /* ---------- 참가자 ---------- */
@@ -1294,6 +1380,7 @@ function quickFour() {
   else { toast('직장인 4인 세팅 완료! 🍻', 'ok'); sfx('win'); }
 }
 function ensurePlayersFor(meta) {
+  if (isGuest()) return;
   if (S.mode === 'local') {
     if (S.players.length < 2) {
       addPlayer(randomNickname(), pick(EMOJIS), { ai: true });
@@ -1301,9 +1388,8 @@ function ensurePlayersFor(meta) {
     }
     return;
   }
-  var target = S.players.length;
-  if (S.mode === 'sim' && S.aiOn && S.players.length < 4) target = 4;
-  if (S.players.length < 2) target = 3;
+  if (!S.aiOn) return; /* 혼자 연습(AI)이 꺼져 있으면 실제 참가자끼리 진행 */
+  var target = 4;
   var guard = 0;
   while (S.players.length < target && S.players.length < 8 && guard < 8) {
     addPlayer(randomNickname(), pick(EMOJIS), { ai: true });
@@ -1314,6 +1400,7 @@ function ensurePlayersFor(meta) {
 /* ---------- 렌더: 공통 ---------- */
 function renderAll() {
   renderRoom();
+  renderRoleBanner();
   renderLobby();
   renderHub();
   renderRank();
@@ -1321,17 +1408,42 @@ function renderAll() {
   renderMute();
 }
 function renderRoom() {
-  var a = $('#roomCode'), b = $('#pinCode');
-  if (a) a.textContent = S.room;
-  if (b) b.textContent = S.pin;
-  var la = $('#lobbyRoomCode'), lb = $('#lobbyPin');
-  if (la) la.textContent = S.room;
-  if (lb) lb.textContent = S.pin;
-  var thumb = $('#lobbyQRThumb');
-  if (thumb && !thumb.dataset.done) {
-    thumb.innerHTML = makeQR(buildInviteUrl());
-    thumb.dataset.done = '1';
+  var rb = $('#rbRoom');
+  if (rb) rb.textContent = S.room;
+  var gr = $('#gateRoom');
+  if (gr) gr.textContent = S.room;
+  var gw = $('#gateWaitRoom');
+  if (gw) gw.textContent = S.room;
+}
+/* ---------- 렌더: 역할 배너 ---------- */
+function renderRoleBanner() {
+  var banner = $('#roleBanner');
+  if (!banner) return;
+  var guest = isGuest();
+  banner.classList.toggle('guest', guest);
+  var badge = $('#roleBadge');
+  if (badge) badge.textContent = guest ? '🙋 게스트' : '👑 방장';
+  var count = $('#rbCount');
+  if (count) count.innerHTML = '현재 <b>' + S.players.length + '</b>명 참여 중';
+  var invite = $('#btnInviteQR');
+  if (invite) invite.classList.toggle('hidden', guest);
+  var aiChip = $('#aiChip');
+  if (aiChip) aiChip.classList.toggle('hidden', guest);
+  var ai = $('#aiToggle');
+  if (ai) ai.checked = !!S.aiOn;
+  var gear = $('#btnSettings');
+  if (gear) gear.classList.toggle('hidden', guest);
+  $$('.hostonly').forEach(function (el) { el.classList.toggle('hidden', guest); });
+  $$('.guestone').forEach(function (el) { el.classList.toggle('hidden', !guest); });
+  var me = myPlayer();
+  if (me) {
+    var ce = $('#meChipEmoji');
+    var cn = $('#meChipName');
+    if (ce) ce.textContent = me.emoji;
+    if (cn) cn.textContent = me.name;
   }
+  var nav = $('#navPlayers');
+  if (nav) nav.textContent = '참가자(' + S.players.length + ')';
 }
 
 /* ---------- 렌더: 로비 ---------- */
@@ -1351,25 +1463,25 @@ function renderLobby() {
   var list = $('#playerList');
   if (!list) return;
   if (!S.players.length) {
-    list.innerHTML = '<div class="empty">참가자가 없습니다. 아래에서 추가해 주세요.</div>';
+    list.innerHTML = '<div class="empty">아직 참가자가 없습니다.</div>';
   } else {
     list.innerHTML = S.players.map(function (p) {
       var badges = '';
-      if (p.mine) badges += '<span class="pill sky" style="font-size:8.5px;padding:1px 5px">내 폰</span>';
       if (p.ai) badges += '<span class="pill" style="font-size:8.5px;padding:1px 5px">AI</span>';
       badges += '<span>' + (totals[p.id] || 0) + '점</span>';
+      var right = '<span class="pill amber" style="font-size:9px">나</span>';
+      if (!p.mine && isHost()) right = '<button class="pdel" data-del="' + p.id + '" aria-label="참가자 삭제">✕</button>';
+      else if (!p.mine) right = '';
       return '<div class="pitem' + (p.mine ? ' me' : '') + '">' +
         '<div class="pavatar">' + esc(p.emoji) + '</div>' +
         '<div style="min-width:0;flex:1">' +
         '<div class="pname">' + esc(p.name) + '</div>' +
         '<div class="pmeta">' + badges + '</div></div>' +
-        (p.mine ? '<span class="pill amber" style="font-size:9px">나</span>' : '<button class="pdel" data-del="' + p.id + '" aria-label="참가자 삭제">✕</button>') +
+        right +
         '</div>';
     }).join('');
   }
   $('#playerCount').textContent = S.players.length + '/8';
-  var ai = $('#aiToggle');
-  if (ai) ai.checked = !!S.aiOn;
   renderEmojiPicker();
 }
 
@@ -1416,21 +1528,24 @@ function renderHub() {
     html = section(TAG_LABEL[f], arr);
   }
   box.innerHTML = html;
-  var pill = $('#modePill');
-  if (pill) {
-    pill.textContent = S.mode === 'firebase' ? (FB.ok ? '☁️ 실시간 ON' : '☁️ 연결 대기') : (S.mode === 'local' ? '📱 한 폰 모드' : '🎮 체험 모드');
+  updateConn();
+}
+
+/* ---------- 쉬운 말 상태 표시 ---------- */
+function playLabel() {
+  if (S.mode === 'firebase' && FB.db) return FB.ok ? '🟢 실시간 연결됨' : '🟡 연결 중…';
+  if (S.mode === 'local') return '📱 한 폰 모드';
+  return '🎮 혼자 연습 모드';
+}
+function playHint() {
+  if (isGuest()) return '친구들과 같은 방에서 실시간으로 겨룹니다. 점수는 방장이 시상식에서 확정해요.';
+  if (S.mode === 'firebase' && FB.db) {
+    return FB.ok
+      ? '친구는 위의 📱 동료 초대 QR을 찍어 들어옵니다. 각자 폰에서 점수가 실시간으로 모여요.'
+      : '방에 연결하는 중이에요. 잠시만 기다려 주세요.';
   }
-  var hint = $('#modeHint');
-  if (hint) {
-    hint.textContent = S.mode === 'firebase'
-      ? (FB.db ? 'Firebase에 연결되어 2초마다 동기화합니다. 각자 폰에서 같은 방 코드로 입장하세요.' : '☁️ 실시간 연동에서 Firebase DB URL을 넣으면 진짜 실시간 대결이 됩니다.')
-      : (S.mode === 'local'
-        ? '한 기기를 돌려쓰는 모드입니다. 게임마다 차례를 골라 기록합니다.'
-        : '동료들이 자동으로 참여해 실시간처럼 점수가 채워집니다. Firebase를 연결하면 각자 폰으로 진짜 대결!');
-  }
-  $$('#modeSwitch button').forEach(function (b) {
-    b.classList.toggle('active', b.dataset.mode === S.mode);
-  });
+  if (S.mode === 'local') return '한 기기를 돌려쓰는 모드예요. 게임마다 차례를 곱라 기록합니다.';
+  return 'AI 동료와 혼자 연습하는 모드예요. 초대 QR로 친구를 부르면 함께 즐길 수 있어요.';
 }
 
 /* ---------- 렌더: 종합 순위 ---------- */
@@ -1487,17 +1602,21 @@ function renderRank() {
   }
 
   box.innerHTML =
-    '<div class="card"><div class="card-head"><h2>🏆 종합 순위</h2><span class="pill amber">' + (S.mode === 'sim' ? '체험' : (S.mode === 'local' ? '한 폰' : '실시간')) + '</span></div>' +
+    '<div class="card"><div class="card-head"><h2>🏆 종합 순위</h2><span class="pill amber">' + playLabel() + '</span></div>' +
       podHtml +
       '<div class="awardline" style="margin-top:8px">1등 <b>+100</b> · 2등 <b>+70</b> · 3등 <b>+50</b> · 참가 <b>+20</b></div>' +
     '</div>' +
     '<div class="card"><div class="card-head"><h2>👥 전체 점수</h2><span class="pill">' + S.players.length + '명</span></div>' + listHtml + '</div>' +
     '<div class="card"><div class="card-head"><h2>🕘 완료 게임 타임라인</h2><span class="pill">' + S.timeline.length + '게임</span></div>' + tlHtml + '</div>' +
-    '<div style="display:flex;flex-direction:column;gap:8px">' +
-      '<button class="btn btn-violet btn-block" id="btnMission">🎡 3040 건전 회식 미션 뽑기</button>' +
-      '<button class="btn btn-danger btn-block" id="btnReset">기록 초기화</button>' +
-    '</div>' +
-    '<p class="hint center" style="padding:0 6px 8px">점수는 시상식에서 확정됩니다. 같은 게임은 한 번만 반영돼요.</p>';
+    (isHost()
+      ? '<div style="display:flex;flex-direction:column;gap:8px">' +
+          '<button class="btn btn-violet btn-block" id="btnMission">🎡 3040 건전 회식 미션 뽑기</button>' +
+          '<button class="btn btn-danger btn-block" id="btnReset">기록 초기화</button>' +
+        '</div>'
+      : '') +
+    '<p class="hint center" style="padding:0 6px 8px">' + (isHost()
+      ? '점수는 시상식에서 확정됩니다. 같은 게임은 한 번만 반영돼요.'
+      : '점수는 방장이 시상식에서 확정합니다.') + '</p>';
 
   var mb = $('#btnMission');
   if (mb) mb.addEventListener('click', openMissionModal);
@@ -1713,8 +1832,12 @@ function showLiveBoard(gameId) {
       '<div class="scoreboard">' + rows + pendRows + '</div>' +
     '</div>' +
     (localPending ? '<button class="btn btn-sky btn-block" id="btnNextTurn">👉 다음 차례: ' + esc(pending[0].name) + '</button>' : '') +
-    '<button class="btn btn-amber btn-lg btn-block" id="btnAward"' + (already ? ' disabled' : '') + '>' +
-      (already ? '✓ 이미 시상식 완료' : '🏆 현재 순위로 시상식 & 종합 점수 반영') + '</button>' +
+    (isHost()
+      ? '<button class="btn btn-amber btn-lg btn-block" id="btnAward"' + (already ? ' disabled' : '') + '>' +
+          (already ? '✓ 이미 시상식 완료' : '🏆 현재 순위로 시상식 & 종합 점수 반영') + '</button>'
+      : '<div class="panel center" style="padding:13px">' +
+          '<div style="font-size:13.5px;font-weight:900;color:#FDE68A">🏆 순위 확정은 방장이 진행해요</div>' +
+          '<p class="tiny" style="margin-top:5px">방장이 시상식을 열면 종합 순위에 반영됩니다.</p></div>') +
     '<div class="row3">' +
       '<button class="btn btn-ghost" id="btnRetry">🔄 다시 하기</button>' +
       '<button class="btn btn-ghost" id="btnToHub">🎮 게임 목록</button>' +
@@ -3765,6 +3888,11 @@ function openTurnPicker(gameId) {
 function startGame(gameId) {
   var meta = GAME_MAP[gameId];
   if (!meta) return;
+  if (isGuest() && meta.type === 'group') {
+    toast('다같이 하는 게임은 방장 폰에서 진행해요. 결과는 여기서 바로 볼 수 있어요!', 'warn');
+    if (S.results[gameId]) showLiveBoard(gameId);
+    return;
+  }
   ensurePlayersFor(meta);
   if (S.mode === 'local' && meta.type === 'solo') {
     openTurnPicker(gameId);
@@ -3803,19 +3931,21 @@ function copyText(text, okMsg) {
   }
 }
 
-/* ---------- QR 초대 모달 ---------- */
+/* ---------- QR 초대 모달 (방장 전용) ---------- */
 function openQRModal() {
+  if (isGuest()) { toast('초대 QR은 방장 폰에서 보여줄 수 있어요.', 'warn'); return; }
   var url = buildInviteUrl();
   var qr = makeQR(url);
-  var body = '<div class="qrbox">' + qr + '</div>' +
+  var body = '<p class="hint center" style="font-size:12.5px;color:#CBD5E1">친구 폰 카메라로 아래 QR을 찍으면<br>바로 이 방으로 들어옵니다.</p>' +
+    '<div class="qrbox" style="margin-top:2px">' + qr + '</div>' +
     '<div class="center" style="font-size:13px;font-weight:900;color:#FDE68A">🔒 ' + esc(S.room) + ' · PIN ' + esc(S.pin) + '</div>' +
     '<div class="inviteurl">' + esc(url) + '</div>' +
-    '<p class="hint">친구가 카메라로 스캔하면 방 코드·PIN·DB 주소까지 한 번에 입장합니다.</p>' +
+    '<p class="hint">QR이 안 되면 아래 링크를 단톡방에 붙여넣어도 됩니다.</p>' +
     (location.protocol === 'file:'
-      ? '<p class="hint" style="color:#FBBF24">지금은 파일로 열려 있어 링크가 친구 폰에서 열리지 않습니다. GitHub Pages·Netlify 등에 올린 뒤 사용하세요.</p>'
+      ? '<p class="hint" style="color:#FBBF24">지금은 파일로 열려 있어 링크가 친구 폰에서 열리지 않습니다. 배포한 주소로 접속해 주세요.</p>'
       : '');
   openModal({
-    title: '🔳 QR 초대',
+    title: '📱 동료 초대 QR',
     sub: '같은 회식 테이블에서 바로 스캔',
     body: body,
     actions: [
@@ -3825,38 +3955,78 @@ function openQRModal() {
   });
 }
 
-/* ---------- Firebase 연동 모달 ---------- */
-function openConnectModal() {
+/* ---------- 방장 설정 모달 (연결·플레이 방식·새 방·고급 DB) ---------- */
+function openHostSettings() {
+  if (isGuest()) { toast('방 설정은 방장만 바꿀 수 있어요.', 'warn'); return; }
   var body = document.createElement('div');
   body.className = 'mbody';
   body.innerHTML =
-    '<div class="panel" style="background:rgba(8,11,20,.5)">' +
-      '<div class="hud" style="margin-bottom:6px"><span>연동 상태</span><b id="fbState" style="color:' + (FB.ok ? '#6EE7B7' : '#94A3B8') + '">' + (FB.ok ? '🟢 연결됨' : (FB.db ? '🔴 연결 안 됨' : '⚪ 미연결')) + '</b></div>' +
-      '<input class="input" id="fbUrl" placeholder="https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app" value="' + esc(S.dbUrl || '') + '" autocomplete="off" spellcheck="false">' +
-      '<div class="row"><button class="btn btn-sky" id="fbConnect" style="flex:1">☁️ 연결</button>' +
-      '<button class="btn btn-ghost" id="fbDisconnect">해제</button></div>' +
-      '<button class="btn btn-danger btn-block" id="fbWipe" style="margin-top:8px">🗑️ 이 방의 DB 데이터 비우기</button>' +
-      '<p class="tiny" id="fbErr" style="margin-top:7px;color:#FDA4AF">' + esc(FB.lastErr || '') + '</p>' +
-    '</div>' +
-    '<div class="panel">' +
-      '<h3 style="margin:0 0 8px">⏱️ 무료 Firebase DB 1분 만들기</h3>' +
-      '<div class="steps">' +
-        '<div class="step"><span class="sn">1</span><div><b>console.firebase.google.com</b> 접속 → <b>프로젝트 추가</b> (무료 Spark 플랜)</div></div>' +
-        '<div class="step"><span class="sn">2</span><div>왼쪽 <b>빌드 → Realtime Database → 데이터베이스 만들기</b> → 위치 선택 → <b>테스트 모드</b></div></div>' +
-        '<div class="step"><span class="sn">3</span><div>데이터 탭 위 <b>규칙(Rules)</b>에서 <code>.read: true, .write: true</code> 확인 (테스트용)</div></div>' +
-        '<div class="step"><span class="sn">4</span><div>상단의 <b>DB URL</b>(https://…firebasedatabase.app)을 복사해 위 칸에 붙여넣고 <b>연결</b></div></div>' +
+    '<div class="panel" style="background:rgba(8,11,20,.45)">' +
+      '<div class="setrow"><span>연결 상태</span><b id="fbState" style="color:' + (FB.ok ? '#6EE7B7' : '#94A3B8') + '">' +
+        (FB.ok ? '🟢 실시간 연결됨' : (FB.db ? '🟡 연결 중…' : '⚪ 연결 안 됨')) + '</b></div>' +
+      '<div class="hint" style="margin:6px 0 6px">플레이 방식</div>' +
+      '<div class="segmented" id="setMode">' +
+        '<button data-mode="firebase">☁️ 실시간</button>' +
+        '<button data-mode="local">📱 한 폰</button>' +
+        '<button data-mode="sim">🎮 혼자 연습</button>' +
       '</div>' +
-      '<p class="tiny" style="margin-top:9px">연결하면 <b>/jjan_rooms/{방코드}_{PIN}.json</b> 경로에 2초마다 동기화합니다. SDK 없이 REST(GET/PUT/DELETE)만 사용합니다.</p>' +
-      '<p class="tiny" style="color:#FBBF24;margin-top:6px">기본 제공 DB는 <b>jjan_rooms</b> 경로만 읽기/쓰기 허용으로 이미 연결되어 있습니다(만료 없음). 직접 만든 DB의 테스트 모드 규칙은 30일 후 만료됩니다.</p>' +
-    '</div>';
-  var modal = openModal({ title: '☁️ 실시간 연동', sub: 'Firebase Realtime Database (REST)', body: body });
+      '<p class="tiny" style="margin-top:7px" id="setModeHint">친구들이 각자 폰으로 접속해 실시간으로 겨루는 기본 방식입니다.</p>' +
+    '</div>' +
+    '<button class="btn btn-sky btn-block" id="btnNewRoom2">🔁 새 방 만들기 (초대 코드 새로 발급)</button>' +
+    '<p class="tiny">새 방을 만들면 지금 점수 기록이 초기화되고, 초대 QR도 새 코드로 바뀝니다.</p>' +
+    '<details class="adv"><summary>⚙️ 고급 설정 — 데이터베이스 주소</summary><div class="advbody">' +
+      '<input class="input" id="fbUrl" placeholder="https://xxxx-default-rtdb.firebaseio.com" value="' + esc(S.dbUrl || '') + '" autocomplete="off" spellcheck="false">' +
+      '<div class="row" style="margin-top:0"><button class="btn btn-sky" id="fbConnect" style="flex:1">연결</button>' +
+      '<button class="btn btn-ghost" id="fbDisconnect">해제</button></div>' +
+      '<button class="btn btn-danger btn-block" id="fbWipe">🗑️ 이 방의 저장 데이터 비우기</button>' +
+      '<p class="tiny" id="fbErr" style="color:#FDA4AF">' + esc(FB.lastErr || '') + '</p>' +
+      '<p class="tiny">기본 데이터베이스가 이미 연결되어 있어 그대로 쓰면 됩니다. 잘 모르겠으면 건드리지 마세요.</p>' +
+    '</div></details>';
+  var modal = openModal({ title: '⚙️ 방장 설정', sub: '연결 방식과 방을 관리합니다', body: body });
+
+  var modeHintText = {
+    firebase: '친구들이 각자 폰으로 접속해 실시간으로 겨루는 기본 방식입니다.',
+    local: '한 기기를 돌려쓰며 사람마다 차례대로 기록합니다.',
+    sim: 'AI 동료와 혼자 연습합니다. 초대 QR로 친구를 부를 수도 있어요.'
+  };
+  function paintMode() {
+    $$('#setMode button', body).forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === S.mode);
+    });
+    var h = $('#setModeHint', body);
+    if (h) h.textContent = modeHintText[S.mode] || '';
+  }
+  paintMode();
+  $('#setMode', body).addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]');
+    if (!b) return;
+    var m = b.getAttribute('data-mode');
+    if (m === 'firebase' && !S.dbUrl && DEFAULT_DB_URL) { S.dbUrl = DEFAULT_DB_URL; S.dbOff = false; }
+    S.mode = m;
+    saveState();
+    paintMode();
+    renderAll();
+    sfx('click');
+    if (m === 'firebase') {
+      if (S.dbUrl) { fbStart(S.dbUrl); toast('실시간으로 연결합니다…', 'ok'); }
+      else { toast('데이터베이스 주소를 먼저 넣어 주세요(고급 설정).', 'warn'); }
+    } else {
+      toast(m === 'local' ? '한 폰 모드로 바꿨습니다.' : '혼자 연습 모드로 바꿨습니다.', 'ok');
+    }
+  });
+
+  $('#btnNewRoom2', body).addEventListener('click', function () {
+    sfx('click');
+    modal.close();
+    newRoomConfirm();
+  });
 
   var urlInput = $('#fbUrl', body);
   $('#fbConnect', body).addEventListener('click', function () {
     var u = fbNormalize(urlInput.value);
-    if (!u) { toast('DB URL을 입력하세요.', 'warn'); return; }
+    if (!u) { toast('데이터베이스 주소를 입력하세요.', 'warn'); return; }
     if (!/firebaseio\.com|firebasedatabase\.app/.test(u)) {
-      toast('Firebase DB URL 형식이 맞는지 확인하세요. 그대로 시도합니다.', 'warn');
+      toast('주소 형식이 맞는지 확인해 주세요. 그대로 시도합니다.', 'warn');
     }
     FB.db = u;
     S.dbUrl = u;
@@ -3865,16 +4035,12 @@ function openConnectModal() {
     saveState();
     fbStart(u);
     $('#fbState', body).innerHTML = '🟡 연결 중…';
-    var thumb0 = $('#lobbyQRThumb');
-    if (thumb0) thumb0.dataset.done = '';
     renderAll();
-    renderRoom();
-    toast('Firebase에 연결합니다…', 'ok');
-    modal.close();
+    toast('실시간으로 연결합니다…', 'ok');
     setTimeout(function () {
-      if (FB.ok) toast('실시간 연동 완료! 각자 폰에서 입장하세요.', 'ok');
-      else toast('연결되지 않았습니다. URL과 규칙을 확인하세요.', 'err');
-      if (document.querySelector('#connBadge')) updateConn();
+      if (FB.ok) toast('실시간 연결 완료! 친구를 초대해 보세요.', 'ok');
+      else toast('연결되지 않았습니다. 주소를 확인해 주세요.', 'err');
+      updateConn();
     }, 2200);
   });
   $('#fbDisconnect', body).addEventListener('click', function () {
@@ -3885,12 +4051,11 @@ function openConnectModal() {
     S.mode = 'sim';
     saveState();
     renderAll();
-    toast('연동을 해제했습니다.', 'ok');
-    modal.close();
+    toast('실시간 연결을 해제했습니다. 혼자 연습 모드로 바뀝니다.', 'ok');
   });
   $('#fbWipe', body).addEventListener('click', function () {
     if (!FB.db) { toast('먼저 연결하세요.', 'warn'); return; }
-    confirmModal('DB 데이터 비우기', '이 방의 Firebase 데이터를 <b>DELETE</b>로 삭제합니다.<br>모든 기기의 게임 기록이 사라집니다.', '삭제', true)
+    confirmModal('저장 데이터 비우기', '이 방의 저장된 게임 기록을 지웁니다.<br>모든 기기의 기록이 사라집니다.', '지우기', true)
       .then(function (ok) {
         if (!ok) return;
         S.results = {};
@@ -3901,36 +4066,17 @@ function openConnectModal() {
             FB.pulled = true;
             fbPush();
             renderAll();
-            toast(r.ok ? 'DB 방 데이터를 비웠습니다.' : '삭제 실패: HTTP ' + r.status, r.ok ? 'ok' : 'err');
+            toast(r.ok ? '저장 데이터를 비웠습니다.' : '삭제 실패: HTTP ' + r.status, r.ok ? 'ok' : 'err');
           })
           .catch(function () { toast('삭제 요청이 실패했습니다.', 'err'); });
       });
   });
 }
 
-/* ---------- 방 정보 모달 ---------- */
-function openRoomModal() {
-  var body = '<div class="center" style="padding:4px 0 2px">' +
-    '<div style="font-size:11px;font-weight:800;letter-spacing:1.4px;color:#FBBF24">비공개 방 코드</div>' +
-    '<div style="font-size:34px;font-weight:900;letter-spacing:1px;color:#FFF7E6">' + esc(S.room) + '</div>' +
-    '<div style="font-size:13px;font-weight:800;color:#CBD5E1">PIN <b style="color:#FDE68A;letter-spacing:2px">' + esc(S.pin) + '</b></div>' +
-    '</div>' +
-    '<div class="inviteurl">' + esc(buildInviteUrl()) + '</div>' +
-    '<p class="hint">방 코드와 PIN을 아는 사람만 입장할 수 있습니다. 초대 링크에는 두 값이 모두 담깁니다.</p>';
-  openModal({
-    title: '🔒 비공개 방',
-    sub: '이 방의 코드와 PIN',
-    body: body,
-    actions: [
-      { label: '🔗 링크 복사', cls: 'btn-amber', keepOpen: true, onClick: function () { copyText(buildInviteUrl(), '초대 링크를 복사했습니다.'); } },
-      { label: '🔳 QR 보기', cls: 'btn-sky', keepOpen: true, onClick: function () { openQRModal(); } },
-      { label: '방 코드 변경', cls: 'btn-ghost', onClick: function () { newRoomConfirm(); } }
-    ]
-  });
-}
-
+/* ---------- 방 코드 재발급 ---------- */
 function newRoomConfirm() {
-  confirmModal('방 코드 변경', '새 방 코드와 PIN을 발급합니다.<br>기존 게임 기록은 초기화되고, 참가자는 유지됩니다.', '변경', true)
+  if (isGuest()) { toast('새 방은 방장만 만들 수 있어요.', 'warn'); return; }
+  confirmModal('새 방 만들기', '새 방 코드와 PIN을 발급합니다.<br>기존 게임 기록은 초기화되고, 초대 QR도 새로 바뀝니다.', '만들기', true)
     .then(function (ok) {
       if (!ok) return;
       S.room = newRoomCode();
@@ -3940,15 +4086,49 @@ function newRoomConfirm() {
       saveState();
       renderAll();
       if (FB.db) { fbStart(FB.db); }
-      var thumb = $('#lobbyQRThumb');
-      if (thumb) { thumb.dataset.done = ''; }
-      renderRoom();
       toast('새 방 ' + S.room + ' · PIN ' + S.pin + ' 발급!', 'ok');
       sfx('win');
     });
 }
 
-/* ---------- 닉네임 · QR ---------- */
+/* ---------- 내 닉네임 · 이모지 ---------- */
+var meEmoji = '🍺';
+var gateEmoji = '🍺';
+
+function renderMeEmoji() {
+  var box = $('#meEmojiGrid');
+  if (!box) return;
+  box.innerHTML = EMOJIS.map(function (e) {
+    return '<button class="emojibtn' + (e === meEmoji ? ' sel' : '') + '" data-meemoji="' + e + '" aria-label="이모지 ' + e + '">' + e + '</button>';
+  }).join('');
+}
+function openMeEditor() {
+  var me = myPlayer();
+  if (!me) return;
+  meEmoji = me.emoji;
+  var box = $('#meEditor');
+  if (!box) return;
+  box.classList.remove('hidden');
+  var nm = $('#meName');
+  if (nm) { nm.value = me.name === '나' ? '' : me.name; }
+  renderMeEmoji();
+  try { if (nm) nm.focus(); } catch (e) { /* 무시 */ }
+}
+function saveMe() {
+  var me = myPlayer();
+  if (!me) return;
+  var input = $('#meName');
+  var nm = input ? String(input.value || '').trim().slice(0, 12) : '';
+  me.name = nm || (isGuest() ? '게스트' : '나');
+  me.emoji = meEmoji;
+  saveState();
+  fbPushSoon();
+  renderAll();
+  var box = $('#meEditor');
+  if (box) box.classList.add('hidden');
+  sfx('win');
+  toast('닉네임을 저장했습니다.', 'ok');
+}
 function openNickModal() {
   var me = myPlayer();
   var chosen = me ? me.emoji : '🍺';
@@ -3956,18 +4136,19 @@ function openNickModal() {
   body.className = 'mbody';
   body.innerHTML =
     '<p class="hint">이 기기에서 내가 쓰는 이름입니다. 최대 12자.</p>' +
-    '<input class="input" id="nkName" maxlength="12" value="' + esc(me ? me.name : '나') + '">' +
+    '<input class="input" id="nkName" maxlength="12" value="' + esc(me && me.name !== '나' ? me.name : '') + '" placeholder="닉네임">' +
     '<div class="emojigrid" id="nkEmoji">' +
-      EMOJIS.map(function (e) { return '<button class="emojibtn' + (me && me.emoji === e ? ' sel' : '') + '" data-nke="' + e + '">' + e + '</button>'; }).join('') +
+      EMOJIS.map(function (e) { return '<button class="emojibtn' + (e === chosen ? ' sel' : '') + '" data-nke="' + e + '">' + e + '</button>'; }).join('') +
     '</div>' +
-    '<div class="divider"></div>' +
-    '<button class="btn btn-sky btn-block" id="nkQR">🔳 QR 초대 보기</button>' +
-    '<p class="tiny center">방 코드 <b>' + esc(S.room) + '</b> · PIN <b>' + esc(S.pin) + '</b></p>';
+    (isHost()
+      ? '<div class="divider"></div><button class="btn btn-sky btn-block" id="nkQR">📱 동료 초대 QR 보기</button>' +
+        '<p class="tiny center">방 <b>' + esc(S.room) + '</b> · PIN <b>' + esc(S.pin) + '</b></p>'
+      : '');
   function saveNick() {
     var p = myPlayer();
     var nm = $('#nkName', body);
     if (p && nm) {
-      p.name = (nm.value || '').trim().slice(0, 12) || '나';
+      p.name = (nm.value || '').trim().slice(0, 12) || (isGuest() ? '게스트' : '나');
       p.emoji = chosen;
       saveState();
       fbPushSoon();
@@ -3988,88 +4169,168 @@ function openNickModal() {
       $$('#nkEmoji .emojibtn', body).forEach(function (x) { x.classList.toggle('sel', x === b); });
     });
   });
-  $('#nkQR', body).addEventListener('click', function () { saveNick(); modal.close(); openQRModal(); });
-}
-
-/* ---------- 다른 방 입장 ---------- */
-function joinRoom() {
-  var rc = ($('#joinRoom').value || '').trim().toUpperCase();
-  var pin = ($('#joinPin').value || '').replace(/\D/g, '').slice(0, 4);
-  var db = fbNormalize($('#joinDb').value || '');
-  if (!/^JJAN-[A-Z0-9]{4}$/.test(rc)) { toast('방 코드는 JJAN-XXXX 형식입니다.', 'warn'); return; }
-  if (!/^\d{4}$/.test(pin)) { toast('PIN은 숫자 4자리입니다.', 'warn'); return; }
-  if (rc === S.room && pin === S.pin) { toast('이미 이 방에 있습니다.', 'warn'); return; }
-  S.room = rc;
-  S.pin = pin;
-  S.results = {};
-  S.timeline = [];
-  S.players = [];
-  S.meId = '';
-  ensureMe();
-  if (db) { S.dbUrl = db; S.dbOff = false; }
-  if (S.dbUrl) {
-    S.mode = 'firebase';
-    fbStart(S.dbUrl);
+  if (isHost()) {
+    $('#nkQR', body).addEventListener('click', function () { saveNick(); modal.close(); openQRModal(); });
   }
-  saveState();
-  renderAll();
-  $('#roomCode').textContent = S.room;
-  var thumb = $('#lobbyQRThumb');
-  if (thumb) { thumb.dataset.done = ''; }
-  renderRoom();
-  toast('🚪 ' + S.room + ' 방에 입장했습니다.', 'ok');
-  switchTab('lobby');
 }
 
-/* ---------- 초기화 및 이벤트 ---------- */
-function applyHashOnLoad() {
+/* ============================================================
+   게스트 입장 (QR 초대 링크로만 입장)
+   ============================================================ */
+var GATE = { tries: 0, verified: false };
+
+function showGate(which) {
+  var gate = $('#guestGate');
+  if (!gate) return;
+  ['gateWait', 'gateEntry', 'gateError'].forEach(function (id) {
+    var el = $('#' + id);
+    if (el) el.classList.toggle('hidden', id !== which);
+  });
+  if (which) gate.classList.remove('hidden');
+  else gate.classList.add('hidden');
+  document.body.classList.toggle('gate-open', !!which);
+  document.body.style.overflow = which ? 'hidden' : '';
+}
+function renderGateEmoji() {
+  var box = $('#gateEmojiGrid');
+  if (!box) return;
+  box.innerHTML = EMOJIS.map(function (e) {
+    return '<button class="emojibtn' + (e === gateEmoji ? ' sel' : '') + '" data-gateemoji="' + e + '" aria-label="이모지 ' + e + '">' + e + '</button>';
+  }).join('');
+}
+function guestRoomFound() {
+  if (!isGuest()) return;
+  GATE.verified = true;
+  GATE.tries = 0;
+  if (S.guestJoined) { showGate(null); renderAll(); }
+  else { showGate('gateEntry'); renderGateEmoji(); }
+}
+function guestRoomMissing() {
+  if (!isGuest() || GATE.verified) return;
+  GATE.tries++;
+  if (GATE.tries < 4) { showGate('gateWait'); return; }
+  showGate('gateError');
+}
+function enterAsGuest() {
+  var input = $('#gateName');
+  var nm = input ? String(input.value || '').trim().slice(0, 12) : '';
+  if (!nm) { toast('닉네임을 입력하거나 🎲를 눌러 주세요.', 'warn'); return; }
+  var me = myPlayer();
+  if (me) { me.name = nm; me.emoji = gateEmoji; }
+  S.guestJoined = true;
+  saveState();
+  fbPushSoon();
+  showGate(null);
+  renderAll();
+  switchTab('games');
+  try { sfx('win'); } catch (e) { /* 무시 */ }
+  toast('🍻 ' + nm + ' 님, 방에 입장했습니다!', 'ok');
+}
+function retryGuestGate() {
+  GATE.tries = 0;
+  showGate('gateWait');
+  if (S.dbUrl) {
+    if (!FB.db) fbStart(S.dbUrl);
+    else fbPull();
+  } else {
+    showGate('gateError');
+  }
+}
+
+/* ---------- AI 동료 채우기/정리 ---------- */
+function fillAiCompanions() {
+  var guard = 0;
+  while (S.players.length < 4 && S.players.length < 8 && guard < 8) {
+    addPlayer(randomNickname(), pick(EMOJIS), { ai: true });
+    guard++;
+  }
+}
+function removeAiPlayers() {
+  var keep = {};
+  S.players.forEach(function (p) { if (!p.ai) keep[p.id] = true; });
+  S.players = S.players.filter(function (p) { return !p.ai; });
+  Object.keys(S.results).forEach(function (gid) {
+    var r = S.results[gid];
+    if (!r || !r.values) return;
+    Object.keys(r.values).forEach(function (id) { if (!keep[id]) { delete r.values[id]; delete r.notes[id]; } });
+    if (!Object.keys(r.values).length) delete S.results[gid];
+  });
+  S.timeline.forEach(function (t) {
+    t.podium = (t.podium || []).filter(function (id) { return keep[id]; });
+    t.participants = (t.participants || []).filter(function (id) { return keep[id]; });
+  });
+  saveState();
+  fbPushSoon();
+}
+
+/* ---------- 초대 링크 해시 ---------- */
+function readInviteHash() {
   var raw = (location.hash || '').replace(/^#/, '');
-  if (!raw) return false;
+  if (!raw) return null;
   var q = {};
   raw.split('&').forEach(function (kv) {
     var i = kv.indexOf('=');
     if (i > 0) {
-      var k = decodeURIComponent(kv.slice(0, i));
-      var v = decodeURIComponent(kv.slice(i + 1));
-      q[k] = v;
+      var k = kv.slice(0, i), v = kv.slice(i + 1);
+      try { q[decodeURIComponent(k)] = decodeURIComponent(v); } catch (e) { q[k] = v; }
     }
   });
   var room = String(q.room || '').toUpperCase();
-  if (!/^JJAN-[A-Z0-9]{4}$/.test(room)) return false;
   var pin = String(q.pin || '').replace(/\D/g, '').slice(0, 4);
-  if (!/^\d{4}$/.test(pin)) pin = newPin();
-  var db = q.db ? fbNormalize(q.db) : '';
-  var isNew = room !== S.room || pin !== S.pin;
-  if (isNew) {
-    S.room = room;
-    S.pin = pin;
+  if (!/^JJAN-[A-Z0-9]{4}$/.test(room) || !/^\d{4}$/.test(pin)) return { bad: true };
+  return { room: room, pin: pin, db: q.db ? fbNormalize(q.db) : '' };
+}
+function applyInvite(invite) {
+  var sameRoom = invite.room === S.room && invite.pin === S.pin;
+  S.role = 'guest';
+  GATE.verified = false;
+  GATE.tries = 0;
+  if (!sameRoom) {
+    S.room = invite.room;
+    S.pin = invite.pin;
     S.players = [];
     S.meId = '';
     S.results = {};
     S.timeline = [];
+    S.guestJoined = false;
     ensureMe();
   }
-  if (db) {
-    S.dbUrl = db;
-    S.dbOff = false;
-    S.mode = 'firebase';
-  }
-  ensureMe();
+  if (invite.db) { S.dbUrl = invite.db; S.dbOff = false; }
+  S.mode = 'firebase';
   saveState();
-  return true;
 }
 
+/* ---------- 이벤트 ---------- */
 function bindGlobalEvents() {
-  $('#roomPill').addEventListener('click', openRoomModal);
-  $('#btnQR').addEventListener('click', openQRModal);
-  $('#btnConnect').addEventListener('click', openConnectModal);
   $('#btnMute').addEventListener('click', toggleMute);
+  $('#btnSettings').addEventListener('click', function () { sfx('click'); openHostSettings(); });
+  $('#btnInviteQR').addEventListener('click', function () { sfx('click'); openQRModal(); });
 
-  $('#btnCopyInvite').addEventListener('click', function () {
-    sfx('click');
-    copyText(buildInviteUrl(), '초대 링크를 복사했습니다. 단톡방에 붙여넣으세요!');
+  $('#meChip').addEventListener('click', function () { sfx('tap'); openMeEditor(); });
+  $('#meSave').addEventListener('click', saveMe);
+  $('#meEmojiGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-meemoji]');
+    if (!b) return;
+    meEmoji = b.getAttribute('data-meemoji');
+    sfx('tap');
+    renderMeEmoji();
   });
-  $('#btnNewRoom').addEventListener('click', function () { sfx('click'); newRoomConfirm(); });
+  $('#meName').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveMe(); }
+  });
+  $('#aiToggle').addEventListener('change', function (e) {
+    S.aiOn = !!e.target.checked;
+    saveState();
+    if (S.aiOn) {
+      fillAiCompanions();
+      renderAll();
+      toast('AI 동료를 채웠어요. 혼자서도 순위가 나옵니다.', 'ok');
+    } else {
+      removeAiPlayers();
+      renderAll();
+      toast('AI 동료를 정리했어요. 실제 참가자끼리 진행합니다.', 'ok');
+    }
+  });
 
   $('#btnQuick4').addEventListener('click', function () { sfx('click'); quickFour(); });
   $('#btnDice').addEventListener('click', function () {
@@ -4107,32 +4368,6 @@ function bindGlobalEvents() {
     confirmModal('참가자 삭제', '<b>' + esc(p.name) + '</b> 님을 목록에서 삭제할까요?<br>이미 기록된 점수도 함께 빠집니다.', '삭제', true)
       .then(function (ok) { if (ok) { removePlayer(id); toast('삭제했습니다.', 'ok'); } });
   });
-  $('#aiToggle').addEventListener('change', function (e) {
-    S.aiOn = e.target.checked;
-    saveState();
-    toast(S.aiOn ? 'AI 동료가 빈자리를 채웁니다.' : 'AI 자동 추가를 껐습니다.', 'ok');
-  });
-  $('#btnJoin').addEventListener('click', joinRoom);
-  $('#joinPin').addEventListener('input', function (e) {
-    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
-  });
-
-  $('#modeSwitch').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-mode]');
-    if (!b) return;
-    var m = b.getAttribute('data-mode');
-    if (m === 'firebase' && !S.dbUrl) {
-      openConnectModal();
-      return;
-    }
-    S.mode = m;
-    saveState();
-    renderHub();
-    updateConn();
-    if (m === 'firebase' && S.dbUrl) fbStart(S.dbUrl);
-    sfx('click');
-    toast(m === 'sim' ? '체험 모드: 동료가 자동 참여합니다.' : (m === 'local' ? '한 폰 모드: 기기를 돌려쓰세요.' : '실시간 모드'), 'ok');
-  });
 
   $('#filterBar').addEventListener('click', function (e) {
     var b = e.target.closest('[data-filter]');
@@ -4150,7 +4385,7 @@ function bindGlobalEvents() {
     startGame(id);
   });
   $('#btnRandomGame').addEventListener('click', function () { sfx('pop'); startRandomGame(); });
-  $('#btnNickQR').addEventListener('click', openNickModal);
+  $('#btnNickQR').addEventListener('click', function () { sfx('click'); openNickModal(); });
 
   $('#stageBack').addEventListener('click', function () {
     sfx('click');
@@ -4166,6 +4401,24 @@ function bindGlobalEvents() {
     });
   });
 
+  /* 게스트 입장 게이트 */
+  $('#gateEmojiGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gateemoji]');
+    if (!b) return;
+    gateEmoji = b.getAttribute('data-gateemoji');
+    sfx('tap');
+    renderGateEmoji();
+  });
+  $('#gateDice').addEventListener('click', function () {
+    sfx('pop');
+    $('#gateName').value = randomNickname().slice(0, 12);
+  });
+  $('#gateEnter').addEventListener('click', enterAsGuest);
+  $('#gateName').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); enterAsGuest(); }
+  });
+  $('#gateRetry').addEventListener('click', function () { sfx('click'); retryGuestGate(); });
+
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') saveState();
   });
@@ -4173,25 +4426,56 @@ function bindGlobalEvents() {
 
 function initApp() {
   loadState();
-  var joined = applyHashOnLoad();
+  var invite = readInviteHash();
+
+  /* 잘못된 초대 링크: 방장에게 다시 받으라고 안내 */
+  if (invite && invite.bad) {
+    S.role = 'guest';
+    S.guestJoined = false;
+    renderAll();
+    bindGlobalEvents();
+    renderMute();
+    updateConn();
+    showGate('gateError');
+    return;
+  }
+
+  /* QR 초대 링크로 들어온 사람 = 게스트 */
+  if (invite) {
+    applyInvite(invite);
+    renderAll();
+    bindGlobalEvents();
+    renderMute();
+    updateConn();
+    showGate('gateWait');
+    renderGateEmoji();
+    switchTab('games');
+    if (S.dbUrl) fbStart(S.dbUrl);
+    else { GATE.tries = 9; showGate('gateError'); }
+    if (location.protocol === 'file:') {
+      var fh = $('#fileHint');
+      if (fh) fh.classList.remove('hidden');
+    }
+    return;
+  }
+
+  /* #room 없이 접속한 사람 = 방장 */
+  if (S.role === 'guest') {
+    /* 지난번 게스트였던 기기: 남의 방을 그대로 이어받지 않고 새 방에서 시작 */
+    resetRoomForHost();
+    saveState();
+  }
+  S.role = 'host';
   renderAll();
   bindGlobalEvents();
-  renderRoom();
   updateConn();
   renderMute();
-  if (S.mode === 'firebase' && S.dbUrl) {
-    fbStart(S.dbUrl);
-  }
-  if (joined) {
-    setTimeout(function () {
-      toast('초대 링크로 ' + S.room + ' 방에 입장했습니다! 🍻', 'ok');
-    }, 400);
-  }
-  if (location.protocol === 'file:') {
-    var fh = $('#fileHint');
-    if (fh) fh.classList.remove('hidden');
-  }
   switchTab('games');
+  if (S.mode === 'firebase' && S.dbUrl) fbStart(S.dbUrl);
+  if (location.protocol === 'file:') {
+    var fh2 = $('#fileHint');
+    if (fh2) fh2.classList.remove('hidden');
+  }
 }
 
 initApp();
