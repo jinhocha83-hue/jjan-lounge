@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>QA preview</title>
+<style>
+  body{margin:0;background:#111;display:flex;gap:16px;padding:12px;align-items:flex-start}
+  iframe{border:0;background:#0D101B}
+</style>
+</head>
+<body>
+<iframe id="f390" src="index.html?qa=390" style="width:390px;height:844px"></iframe>
+<iframe id="f320" src="index.html?qa=320" style="width:320px;height:844px"></iframe>
+<script>
+function fr(id) { return document.getElementById(id).contentWindow; }
+function doc(id) { return document.getElementById(id).contentDocument; }
+
+window.__info = function (id) {
+  var w = fr(id), d = doc(id);
+  return {
+    title: w.document.title,
+    innerW: w.innerWidth,
+    clientW: d.documentElement.clientWidth,
+    scrollW: d.documentElement.scrollWidth,
+    bodyScrollW: d.body.scrollWidth
+  };
+};
+
+/* 게임 하나를 시작 화면 → 플레이 화면까지 열고 각 단계의 가로 스크롤을 잰다 */
+window.__measure = function (id, gameId) {
+  var w = fr(id), d = doc(id);
+  w.cleanupActiveGame();
+  if (gameId) {
+    w.ensurePlayersFor(w.GAME_MAP[gameId]);
+    w.launchGame(gameId, w.S.meId);
+  }
+  var out = { ready: null, play: null, stage: null };
+  out.ready = { cw: d.documentElement.clientWidth, sw: d.documentElement.scrollWidth, body: d.body.scrollWidth };
+  var go = d.getElementById('rdyGo');
+  if (go) { go.click(); }
+  var body = d.getElementById('stageBody');
+  out.play = body ? { cw: body.clientWidth, sw: body.scrollWidth } : null;
+  out.stage = { cw: d.documentElement.clientWidth, sw: d.documentElement.scrollWidth };
+  var over = [];
+  Array.prototype.forEach.call(d.querySelectorAll('#stageBody *'), function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > d.documentElement.clientWidth + 1) over.push((el.id || el.className || el.tagName) + ':' + Math.round(r.right));
+  });
+  out.overflowEls = over.slice(0, 6);
+  return out;
+};
+
+/* 허브/로비/순위 탭의 가로 스크롤 */
+window.__tabs = function (id) {
+  var w = fr(id), d = doc(id);
+  var res = {};
+  ['games', 'lobby', 'rank'].forEach(function (t) {
+    w.switchTab(t);
+    res[t] = { cw: d.documentElement.clientWidth, sw: d.documentElement.scrollWidth };
+  });
+  w.switchTab('games');
+  return res;
+};
+
+/* 게임을 준비 화면에서 멈추지 않고 바로 플레이 화면으로 + 특정 조작까지 */
+window.__play = function (id, gameId) {
+  var w = fr(id), d = doc(id);
+  w.cleanupActiveGame();
+  w.ensurePlayersFor(w.GAME_MAP[gameId]);
+  w.launchGame(gameId, w.S.meId);
+  var go = d.getElementById('rdyGo');
+  if (go) go.click();
+  return true;
+};
+window.__tapBeer = function (id, n) {
+  var w = fr(id), d = doc(id);
+  var cv = d.getElementById('btCv');
+  if (!cv) return 'no canvas';
+  var r = cv.getBoundingClientRect();
+  for (var i = 0; i < n; i++) {
+    var x = r.left + r.width * (0.35 + Math.random() * 0.3);
+    var y = r.top + r.height * (0.45 + Math.random() * 0.3);
+    var ev = new w.PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: i + 1 });
+    cv.dispatchEvent(ev);
+  }
+  return d.getElementById('btCount').textContent;
+};
+window.__croc = function (id, n) {
+  var w = fr(id), d = doc(id);
+  var btn = d.querySelector('#crTeeth .tooth:not(:disabled)');
+  var k = 0;
+  while (btn && k < n) {
+    btn.click();
+    k++;
+    btn = d.querySelector('#crTeeth .tooth:not(:disabled)');
+  }
+  return k + ' tapped';
+};
+</script>
+</body>
+</html>
