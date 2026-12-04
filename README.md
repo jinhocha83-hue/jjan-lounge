@@ -3,6 +3,8 @@
 30~40대 직장인 회식·모임용 **비공개 실시간 술자리 게임 12종**.
 `index.html` 파일 하나로 동작합니다. 빌드·서버·npm 설치가 필요 없습니다.
 
+**라이브:** https://jinhocha83-hue.github.io/jjan-lounge/ (GitHub Pages, `main` / root)
+
 ## 바로 쓰기
 
 1. `index.html`을 폰 브라우저로 엽니다(또는 아래처럼 배포한 주소로 접속).
@@ -22,7 +24,7 @@
 `index.html` 한 파일만 올리면 됩니다.
 
 - **Netlify Drop** — https://app.netlify.com/drop 에 파일을 끌어다 놓으면 끝.
-- **GitHub Pages** — 저장소에 `index.html`을 올리고 Settings → Pages → Branch `main` / root 선택.
+- **GitHub Pages** — 저장소에 `index.html`을 올리고 Settings → Pages → Branch `main` / root 선택. (이 저장소는 이미 그렇게 배포되어 있습니다.)
 - **Vercel / Cloudflare Pages** — 정적 사이트로 배포.
 - **Google Sites** — 코드 삽입(embed)으로 HTML 붙여넣기.
 
