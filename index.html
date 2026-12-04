@@ -1873,7 +1873,16 @@ function simulateOthers(gameId) {
   });
 }
 function showLiveBoard(gameId) {
-  gClear();
+  /* 같은 전광판을 다시 그리는 경우에는 게임 타이머를 건드리지 않고 리스너만 교체합니다.
+     (AI 동료 점수 채우기 예약이 함께 취소되지 않도록) */
+  if (boardGame === gameId) {
+    G.listeners.forEach(function (l) {
+      try { l.target.removeEventListener(l.ev, l.fn, l.opts); } catch (e) {}
+    });
+    G.listeners = [];
+  } else {
+    gClear();
+  }
   boardGame = gameId;
   var meta = GAME_MAP[gameId];
   var res = S.results[gameId] || { values: {}, notes: {} };
@@ -2280,7 +2289,7 @@ function gameBeerTap(body, pid) {
           '<div class="kv"><span>최고 콤보</span><b>' + bestCombo + '연타</b></div>' +
           '<div class="kv"><span>남은 양</span><b>' + (emptied ? '완주! +10' : Math.round(level * 100) + '%') + '</b></div>' +
           '<div class="kv"><span>완주 시간</span><b>' + (emptied ? (el / 1000).toFixed(2) + '초' : '기록 없음') + '</b></div>',
-        onGo: function () { endSolo('beertap', pid, score, emptied ? '완주 ' + (el / 1000).toFixed(1) + '초' : count + '회'); }
+        onGo: function () { endSolo('beertap', pid, score, emptied ? '완주 ' + (el / 1000).toFixed(1) + '초' : '최고 ' + bestCombo + '연타'); }
       });
     }
 
@@ -2589,7 +2598,7 @@ function gameTimer5(body, pid) {
           void ring.offsetWidth;
           ring.classList.add('beat');
         }
-        sub.textContent = '심장 소리에 집중… ' + Math.max(0, (5000 - (performance.now() - t0)) / 1000).toFixed(1) + '초 남음';
+        sub.textContent = '심장 소리에 집중…';
         beat(0);
       }, delay || 760);
     }
@@ -3046,6 +3055,7 @@ function gameCap(body, pid) {
         landD = null;
         trail = [];
         last = performance.now();
+        btn.textContent = '💥 파워 멈추기';
         btn.disabled = false;
         draw(performance.now());
         raf(aimLoop);
@@ -3431,7 +3441,7 @@ function gameCroc(body, pid) {
     if (wrap) wrap.classList.add('bite');
     $$('#crTeeth .tooth', body).forEach(function (b) { b.disabled = true; });
     var msg = $('#crMsg', body);
-    if (msg) msg.innerHTML = '<b style="color:#FDA4AF">콱!! ' + esc(victim ? victim.name : '?') + ' 님 탈락!</b>';
+    if (msg) msg.innerHTML = '<b style="color:#FDA4AF">콱!! ' + (victim && victim.mine ? '내가 탈락!' : esc(victim ? victim.name : '') + ' 님 탈락!') + '</b>';
     var leftEl = $('#crLeft', body);
     if (leftEl) leftEl.textContent = '0';
 
@@ -3602,7 +3612,7 @@ function gameBomb(body, pid) {
     var face = $('#bmFace', body);
     if (face) face.textContent = '💥';
     var msg = $('#bmMsg', body);
-    if (msg) msg.innerHTML = '<b style="color:#FDA4AF">펑!! ' + esc(currentP.name) + '님 탈락!</b>';
+    if (msg) msg.innerHTML = '<b style="color:#FDA4AF">펑!! ' + (currentP.mine ? '내가 탈락!' : esc(currentP.name) + '님 탈락!') + '</b>';
     var tap = $('#bmTap', body), pass = $('#bmPass', body);
     if (tap) tap.disabled = true;
     if (pass) pass.disabled = true;
@@ -3686,7 +3696,7 @@ function gameBalance(body, pid) {
     voters = S.players.slice();
     var item = rounds[ri];
     body.innerHTML =
-      '<div class="hud"><span>라운드 <b>' + (ri + 1) + '</b> / 5</span><span>내 점수 <b style="color:#FDE68A">' + (points[S.meId] || 0) + '</b></span></div>' +
+      '<div class="hud"><span>라운드 <b>' + (ri + 1) + '</b> / 5</span><span>내 점수 <b id="balScore" style="color:#FDE68A">' + (points[S.meId] || 0) + '</b></span></div>' +
       '<div class="panel center" style="padding:12px"><div style="font-size:15px;font-weight:900;line-height:1.45">' + esc(item.q) + '</div>' +
         '<div class="tiny" style="margin-top:4px">당신의 선택은?</div></div>' +
       '<div id="balStage"></div>';
@@ -3770,6 +3780,8 @@ function gameBalance(body, pid) {
     var winner = a.length === b.length ? 'tie' : (a.length > b.length ? 'a' : 'b');
     if (winner === 'tie') ids.forEach(function (id) { points[id] = (points[id] || 0) + 10; });
     else (winner === 'a' ? a : b).forEach(function (id) { points[id] = (points[id] || 0) + 20; });
+    var balScoreEl = $('#balScore', body);
+    if (balScoreEl) balScoreEl.textContent = points[S.meId] || 0;
     sfx(winner === 'tie' ? 'pop' : 'correct');
     if (winner !== 'tie') flashFX('rgba(245,158,11,.18)', 300);
 
