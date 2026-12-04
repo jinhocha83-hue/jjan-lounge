@@ -115,7 +115,8 @@
 - 러시안 룰렛: 10칸 실린더(실탄 1발) 시작 → 방아쇠 10회 이내 실탄 발사 보장, 탈락 후 새 실린더 10칸 재장전, 최후 생존자 순위 확정까지 확인
 - 사운드: 노이즈·필터 기반 실사운드 합성으로 교체(룰렛 래칫/해머/총성, 유리잔, 탄산, 병뚜껑, 다트, 폭탄, 룰렛 핀, 팡파르) — 콘솔 오류 0건
 - 테마: 인디고-바이올렛 네온 파티 톤으로 전체 명도 상향, 허브 카드·버튼·배지 그라데이션과 터치 바운스 추가
-- 스크린샷: `screenshots/16_beer_tap.png`, `screenshots/18_hub_10games.png`, `screenshots/19_russian_roulette.png`, `screenshots/20_bright_hub.png`
+- 스크린샷: `screenshots/19_russian_roulette.png`(러시안 룰렛), `screenshots/20_bright_hub.png`(밝아진 허브), `screenshots/16_beer_tap.png`
+- 배포 확인: `de912fb` → GitHub Pages 빌드 `built`, 라이브 페이지에서 카드 7번·룰렛 플레이(10→9칸) 정상, Firebase 테스트 방 정리 완료
 - Firebase CDN 없이도 자체 SVG QR 생성·스캔 확인, canvas-confetti CDN 실패 시 DOM 컨페티 폴백 동작
 
 ## 참고
