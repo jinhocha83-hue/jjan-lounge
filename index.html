@@ -912,6 +912,10 @@ function valText(v, unit) {
 
 /* ---------- 상태 ---------- */
 var STORE_KEY = 'jjan_lounge_state_v1';
+/* 방장 화면은 탭(세션) 단위로 방을 기억합니다.
+   localStorage 를 재사용하면 같은 기기로 다시 접속했을 때 예전 방이 그대로 열리므로,
+   새 탭·새 접속마다 새 방(JJAN-XXXX)이 개설되도록 sessionStorage 에만 남깁니다. */
+var SESSION_KEY = 'jjan_lounge_host_room_v1';
 var DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
 
 function newRoomCode() {
@@ -925,6 +929,29 @@ function newPin() {
   for (var i = 0; i < 4; i++) s += rnd(10);
   return s;
 }
+/* ---------- 세션(탭) 방 기억 ---------- */
+function readHostSession() {
+  try {
+    var raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    if (!o || !/^JJAN-[A-Z0-9]{4}$/.test(String(o.room || '')) || !/^\d{4}$/.test(String(o.pin || ''))) return null;
+    return o;
+  } catch (e) { return null; }
+}
+function writeHostSession() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      room: S.room, pin: S.pin, meId: S.meId,
+      players: S.players, results: S.results, timeline: S.timeline,
+      guestJoined: !!S.guestJoined, cheer: S.cheer || null
+    }));
+  } catch (e) { /* 저장 공간이 없거나 차단된 경우 조용히 무시 */ }
+}
+function clearHostSession() {
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* 무시 */ }
+}
+
 /* 기본 Firebase Realtime Database — 처음 여는 사람도 입력 없이 바로 실시간 모드로 연결됩니다. */
 var DEFAULT_DB_URL = 'https://jjan-lounge-default-rtdb.asia-southeast1.firebasedatabase.app';
 function defaultState() {
@@ -1006,6 +1033,8 @@ function saveState() {
       role: S.role, guestJoined: !!S.guestJoined, cheer: S.cheer || null
     }));
   } catch (e) { /* 저장 공간이 없거나 차단된 경우 조용히 무시 */ }
+  /* 방장이면 이 탭(세션)의 방도 함께 기억합니다. 게스트 상태는 저장하지 않습니다. */
+  if (S && S.role !== 'guest') writeHostSession();
 }
 
 /* ---------- 점수 계산 ---------- */
@@ -5746,6 +5775,7 @@ function readInviteHash() {
 function applyInvite(invite) {
   var sameRoom = invite.room === S.room && invite.pin === S.pin;
   S.role = 'guest';
+  clearHostSession(); /* 이 탭은 이제 게스트 — 방장용 세션 방을 붙들고 있지 않습니다. */
   GATE.verified = false;
   GATE.tries = 0;
   if (!sameRoom) {
@@ -5923,10 +5953,37 @@ function initApp() {
     return;
   }
 
-  /* #room 없이 접속한 사람 = 방장 */
-  if (S.role === 'guest') {
-    /* 지난번 게스트였던 기기: 남의 방을 그대로 이어받지 않고 새 방에서 시작 */
+  /* #room 없이 접속한 사람 = 방장.
+     접속(새 탭·새로 연 링크)마다 늘 새 방이 개설됩니다.
+     같은 탭에서 새로고침한 경우에만 방이 바뀌지 않도록 sessionStorage 의 방을 이어받습니다. */
+  var freshRoom = false;
+  var sess = readHostSession();
+  if (S.role === 'guest' || !sess) {
+    /* 이전에 게스트였던 기기·처음 접속·다른 탭에서 처음 열린 경우: 남의 방/예전 방을 물려받지 않고 새 방 */
+    var prevMe = null;
+    if (S.role === 'host' && Array.isArray(S.players)) {
+      S.players.forEach(function (p) { if (p.mine && !p.ai && p.name && p.name !== '나') prevMe = { name: p.name, emoji: p.emoji }; });
+    }
     resetRoomForHost();
+    var me = myPlayer();
+    if (me && prevMe) { me.name = prevMe.name; if (prevMe.emoji) me.emoji = prevMe.emoji; }
+    if (S.aiOn) fillAiCompanions();
+    clearHostSession();
+    writeHostSession();
+    saveState();
+    freshRoom = true;
+  } else {
+    /* 같은 탭에서 새로고침: 그 탭이 쓰던 방과 진행 상황을 그대로 이어받습니다. */
+    S.role = 'host';
+    S.room = sess.room;
+    S.pin = sess.pin;
+    S.players = Array.isArray(sess.players) ? sess.players.slice(0, 8) : [];
+    S.meId = typeof sess.meId === 'string' ? sess.meId : '';
+    S.results = (sess.results && typeof sess.results === 'object') ? sess.results : {};
+    S.timeline = Array.isArray(sess.timeline) ? sess.timeline : [];
+    S.guestJoined = !!sess.guestJoined;
+    S.cheer = (sess.cheer && sess.cheer.at) ? sess.cheer : null;
+    ensureMe();
     saveState();
   }
   S.role = 'host';
@@ -5936,6 +5993,7 @@ function initApp() {
   renderMute();
   switchTab('games');
   if (S.mode === 'firebase' && S.dbUrl) fbStart(S.dbUrl);
+  if (freshRoom) toast('🎉 새 방 ' + S.room + ' 이 열렸습니다. 초대 QR로 동료를 부르세요.', 'ok');
   if (location.protocol === 'file:') {
     var fh2 = $('#fileHint');
     if (fh2) fh2.classList.remove('hidden');
@@ -5943,6 +6001,13 @@ function initApp() {
 }
 
 initApp();
+
+/* 이미 열린 탭에 초대 링크를 붙여넣는 등 해시가 바뀌면 그 링크를 기준으로 다시 시작합니다. */
+window.addEventListener('hashchange', function () {
+  var inv = readInviteHash();
+  if (inv && !inv.bad) { if (inv.room !== S.room) location.reload(); }
+  else if (!inv && isGuest()) { location.reload(); }
+});
 
 </script>
 </body>
