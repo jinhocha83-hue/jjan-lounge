@@ -1236,6 +1236,21 @@ function updateConn() {
   }
   var cc = $('#btnConnect');
   if (cc) cc.classList.toggle('on', !!(S.mode === 'firebase' && FB.ok));
+  /* 연결 상태가 바뀌면 허브의 모드 배지·설명도 같이 새로 고칩니다. */
+  var pill = $('#modePill');
+  if (pill) {
+    pill.textContent = S.mode === 'firebase' ? (FB.ok ? '☁️ 실시간 ON' : '☁️ 연결 대기') : (S.mode === 'local' ? '📱 한 폰 모드' : '🎮 체험 모드');
+  }
+  var hint = $('#modeHint');
+  if (hint) {
+    hint.textContent = S.mode === 'firebase'
+      ? (FB.db
+          ? (FB.ok ? '기본 Firebase에 연결되어 2초마다 동기화합니다. 각자 폰에서 같은 방 코드로 입장하세요.' : 'Firebase에 연결하는 중입니다…')
+          : '☁️ 실시간 연동에서 Firebase DB URL을 넣으면 진짜 실시간 대결이 됩니다.')
+      : (S.mode === 'local'
+        ? '한 기기를 돌려쓰는 모드입니다. 게임마다 차례를 골라 기록합니다.'
+        : '동료들이 자동으로 참여해 실시간처럼 점수가 채워집니다.');
+  }
 }
 
 /* ---------- 참가자 ---------- */
