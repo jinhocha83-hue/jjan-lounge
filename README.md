@@ -15,8 +15,8 @@
 ### 3가지 플레이 모드
 | 모드 | 설명 |
 |---|---|
-| 🎮 체험(시뮬레이션) | 기본값. AI 동료가 자동으로 참여해 혼자서도 순위가 만들어집니다. |
-| ☁️ 실시간(Firebase) | Firebase Realtime Database URL을 연결하면 각자 폰에서 진짜 대결. 2초 폴링 동기화. |
+| ☁️ 실시간(Firebase) | **기본값.** 내장 DB(`jjan-lounge-default-rtdb`)에 자동 연결되어 각자 폰에서 진짜 대결. 2초 폴링 동기화. |
+| 🎮 체험(시뮬레이션) | AI 동료가 자동으로 참여해 혼자서도 순위가 만들어집니다. |
 | 📱 한 폰 | 기기 하나를 돌려쓰며 사람마다 차례대로 기록. |
 
 ## 배포
@@ -30,27 +30,33 @@
 
 > 파일(`file://`)로 열면 QR·링크가 친구 폰에서 열리지 않습니다. 배포 후 사용하세요.
 
-## Firebase 실시간 연동 (1분)
+## Firebase 실시간 연동
 
-1. https://console.firebase.google.com → **프로젝트 추가** (무료 Spark)
-2. **빌드 → Realtime Database → 데이터베이스 만들기** → 위치 선택 → **테스트 모드**
-3. **규칙(Rules)** 에서 읽기/쓰기 허용 확인
+앱에는 기본 Firebase Realtime Database가 이미 연결되어 있어 **처음 여는 사람도 별도 설정 없이 실시간 모드로 시작**합니다.
+
+- 프로젝트: `jjan-lounge` (Spark 무료)
+- DB URL: `https://jjan-lounge-default-rtdb.asia-southeast1.firebasedatabase.app` (싱가포르 `asia-southeast1`)
+- 보안 규칙: `jjan_rooms` 경로만 읽기/쓰기 허용 (만료 없음)
 
 ```json
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    "jjan_rooms": {
+      ".read": true,
+      ".write": true
+    }
   }
 }
 ```
 
-4. 상단 **DB URL**(`https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app`)을 복사해 앱의 **☁️ 실시간 연동**에 붙여넣기 → **연결**
+다른 DB를 쓰고 싶으면 **☁️ 실시간 연동** 모달에서 URL을 바꿔 연결하면 됩니다. '해제'를 누르면 기본 DB로 되돌아가지 않고 체험 모드로 남습니다.
+
+직접 새로 만들려면: https://console.firebase.google.com → **프로젝트 추가** (무료 Spark) → **빌드 → Realtime Database → 데이터베이스 만들기** → 위치 선택 → **테스트 모드** → 상단 **DB URL**을 앱에 붙여넣기.
 
 - 저장 경로: `/jjan_rooms/{방코드}_{PIN}.json`
 - SDK 없이 표준 `fetch()`의 `GET` / `PUT` / `DELETE`만 사용합니다.
 - 연결 전에는 절대 덮어쓰지 않습니다(첫 GET 이후에만 PUT).
-- ⚠️ 테스트 모드 규칙은 30일 후 만료됩니다. 실제 운영 시 규칙을 직접 관리하고, 공개 DB에 민감 정보를 두지 마세요.
+- ⚠️ 새로 만든 DB를 테스트 모드로 두면 규칙이 30일 후 만료됩니다. 공개 DB에 민감 정보를 두지 마세요.
 
 ## 게임 12종
 

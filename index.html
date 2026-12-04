@@ -638,10 +638,12 @@ function newPin() {
   for (var i = 0; i < 4; i++) s += rnd(10);
   return s;
 }
+/* 기본 Firebase Realtime Database — 처음 여는 사람도 입력 없이 바로 실시간 모드로 연결됩니다. */
+var DEFAULT_DB_URL = 'https://jjan-lounge-default-rtdb.asia-southeast1.firebasedatabase.app';
 function defaultState() {
   return {
     v: 1, room: newRoomCode(), pin: newPin(),
-    mode: 'sim', dbUrl: '', muted: false, aiOn: true, filter: 'all',
+    mode: 'firebase', dbUrl: DEFAULT_DB_URL, dbOff: false, muted: false, aiOn: true, filter: 'all',
     players: [], meId: '', results: {}, timeline: []
   };
 }
@@ -671,7 +673,7 @@ function loadState() {
   } catch (e) { st = null; }
   S = defaultState();
   if (st && typeof st === 'object') {
-    ['room', 'pin', 'mode', 'dbUrl', 'muted', 'aiOn', 'filter', 'meId'].forEach(function (k) {
+    ['room', 'pin', 'mode', 'dbUrl', 'dbOff', 'muted', 'aiOn', 'filter', 'meId'].forEach(function (k) {
       if (st[k] !== undefined) S[k] = st[k];
     });
     if (Array.isArray(st.players)) S.players = st.players.slice(0, 8);
@@ -681,12 +683,17 @@ function loadState() {
   if (!S.room || !/^JJAN-[A-Z0-9]{4}$/.test(S.room)) S.room = newRoomCode();
   if (!S.pin || !/^\d{4}$/.test(S.pin)) S.pin = newPin();
   if (['sim', 'firebase', 'local'].indexOf(S.mode) < 0) S.mode = 'sim';
+  /* 기본 DB가 있으면, 사용자가 직접 '해제'하지 않은 한 예전 상태(빈 URL)도 기본 URL로 연결합니다. */
+  if (!S.dbUrl && !S.dbOff && DEFAULT_DB_URL) {
+    S.dbUrl = DEFAULT_DB_URL;
+    if (S.mode === 'sim') S.mode = 'firebase';
+  }
   ensureMe();
 }
 function saveState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      v: 1, room: S.room, pin: S.pin, mode: S.mode, dbUrl: S.dbUrl,
+      v: 1, room: S.room, pin: S.pin, mode: S.mode, dbUrl: S.dbUrl, dbOff: !!S.dbOff,
       muted: S.muted, aiOn: S.aiOn, filter: S.filter, meId: S.meId,
       players: S.players, results: S.results, timeline: S.timeline
     }));
@@ -3825,7 +3832,7 @@ function openConnectModal() {
         '<div class="step"><span class="sn">4</span><div>상단의 <b>DB URL</b>(https://…firebasedatabase.app)을 복사해 위 칸에 붙여넣고 <b>연결</b></div></div>' +
       '</div>' +
       '<p class="tiny" style="margin-top:9px">연결하면 <b>/jjan_rooms/{방코드}_{PIN}.json</b> 경로에 2초마다 동기화합니다. SDK 없이 REST(GET/PUT/DELETE)만 사용합니다.</p>' +
-      '<p class="tiny" style="color:#FBBF24;margin-top:6px">테스트 모드 규칙은 30일 후 만료됩니다. 실제 사용 시 규칙을 직접 관리하세요.</p>' +
+      '<p class="tiny" style="color:#FBBF24;margin-top:6px">기본 제공 DB는 <b>jjan_rooms</b> 경로만 읽기/쓰기 허용으로 이미 연결되어 있습니다(만료 없음). 직접 만든 DB의 테스트 모드 규칙은 30일 후 만료됩니다.</p>' +
     '</div>';
   var modal = openModal({ title: '☁️ 실시간 연동', sub: 'Firebase Realtime Database (REST)', body: body });
 
@@ -3838,6 +3845,7 @@ function openConnectModal() {
     }
     FB.db = u;
     S.dbUrl = u;
+    S.dbOff = false;
     S.mode = 'firebase';
     saveState();
     fbStart(u);
@@ -3858,6 +3866,7 @@ function openConnectModal() {
     FB.db = '';
     fbStop();
     S.dbUrl = '';
+    S.dbOff = true;
     S.mode = 'sim';
     saveState();
     renderAll();
@@ -3982,7 +3991,7 @@ function joinRoom() {
   S.players = [];
   S.meId = '';
   ensureMe();
-  if (db) S.dbUrl = db;
+  if (db) { S.dbUrl = db; S.dbOff = false; }
   if (S.dbUrl) {
     S.mode = 'firebase';
     fbStart(S.dbUrl);
@@ -4027,6 +4036,7 @@ function applyHashOnLoad() {
   }
   if (db) {
     S.dbUrl = db;
+    S.dbOff = false;
     S.mode = 'firebase';
   }
   ensureMe();
