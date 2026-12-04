@@ -1748,7 +1748,7 @@ function openStage(title) {
   stage.classList.remove('hidden');
   stage.scrollTop = 0;
   $('#stageTitle').textContent = title;
-  $('#stageMode').textContent = S.mode === 'sim' ? '체험' : (S.mode === 'local' ? '한 폰' : '실시간');
+  $('#stageMode').textContent = S.mode === 'sim' ? '혼자 연습' : (S.mode === 'local' ? '한 폰' : '실시간');
   $('#stageBody').innerHTML = '';
 }
 function stageGo(fn) {
@@ -1842,7 +1842,7 @@ function showLiveBoard(gameId) {
       '<button class="btn btn-ghost" id="btnRetry">🔄 다시 하기</button>' +
       '<button class="btn btn-ghost" id="btnToHub">🎮 게임 목록</button>' +
     '</div>' +
-    '<p class="tiny center">' + (S.mode === 'sim' ? '체험 모드: 동료 점수가 자동으로 채워집니다.' : (S.mode === 'local' ? '한 폰 모드: 순서대로 기록합니다.' : '실시간 모드: 다른 폰의 기록이 2초마다 반영됩니다.')) + '</p>';
+    '<p class="tiny center">' + (S.mode === 'sim' ? '혼자 연습: AI 동료 점수가 자동으로 채워집니다.' : (S.mode === 'local' ? '한 폰 모드: 순서대로 기록합니다.' : '실시간: 다른 폰의 기록이 바로 반영됩니다.')) + '</p>';
 
   if (localPending) {
     var nt = $('#btnNextTurn');
