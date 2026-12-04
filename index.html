@@ -1588,7 +1588,9 @@ function renderRank() {
 
   var tlHtml;
   if (!S.timeline.length) {
-    tlHtml = '<div class="empty">아직 반영된 게임이 없습니다.<br>게임을 끝내고 시상식까지 눌러 점수를 쌓아보세요.</div>';
+    tlHtml = '<div class="empty">아직 반영된 게임이 없습니다.<br>' + (isHost()
+      ? '게임을 끝내고 시상식까지 눌러 점수를 쌓아보세요.'
+      : '방장이 시상식을 열면 점수가 쌓입니다.') + '</div>';
   } else {
     tlHtml = '<div class="timeline">' + S.timeline.slice().reverse().map(function (t) {
       var names = (t.podium || []).map(function (id, i) {
