@@ -5967,7 +5967,8 @@ function initApp() {
     resetRoomForHost();
     var me = myPlayer();
     if (me && prevMe) { me.name = prevMe.name; if (prevMe.emoji) me.emoji = prevMe.emoji; }
-    if (S.aiOn) fillAiCompanions();
+    /* 새 방은 방장 혼자 시작합니다 — 지난번에 켜 둔 AI 연습을 새 방에 데려오지 않습니다. */
+    S.aiOn = false;
     clearHostSession();
     writeHostSession();
     saveState();
