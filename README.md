@@ -4,6 +4,7 @@
 `index.html` 파일 하나로 동작합니다. 빌드·서버·npm 설치가 필요 없습니다.
 
 **라이브:** https://jinhocha83-hue.github.io/jjan-lounge/ (GitHub Pages, `main` / root)
+**사용 설명서(링크 배포용):** https://jinhocha83-hue.github.io/jjan-lounge/guide.html — `guide.html` 한 파일. 상단 공유 링크로 바로 나눌 수 있습니다.
 
 ## 바로 쓰기
 

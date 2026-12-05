@@ -5486,6 +5486,7 @@ function openHostSettings() {
     '</div>' +
     '<button class="btn btn-sky btn-block" id="btnNewRoom2">🔁 새 방 만들기 (초대 코드 새로 발급)</button>' +
     '<p class="tiny">새 방을 만들면 지금 점수 기록이 초기화되고, 초대 QR도 새 코드로 바뀝니다.</p>' +
+    '<a class="btn btn-ghost btn-block" id="btnGuide" href="guide.html" target="_blank" rel="noopener" style="text-decoration:none">📖 사용 설명서 보기</a>' +
     '<details class="adv"><summary>⚙️ 고급 설정 — 데이터베이스 주소</summary><div class="advbody">' +
       '<input class="input" id="fbUrl" placeholder="https://xxxx-default-rtdb.firebaseio.com" value="' + esc(S.dbUrl || '') + '" autocomplete="off" spellcheck="false">' +
       '<div class="row" style="margin-top:0"><button class="btn btn-sky" id="fbConnect" style="flex:1">연결</button>' +
@@ -5532,6 +5533,9 @@ function openHostSettings() {
     modal.close();
     newRoomConfirm();
   });
+
+  var guideLink = $('#btnGuide', body);
+  if (guideLink) guideLink.addEventListener('click', function () { sfx('click'); });
 
   var urlInput = $('#fbUrl', body);
   $('#fbConnect', body).addEventListener('click', function () {

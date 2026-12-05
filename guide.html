@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1B1D42">
+<meta name="description" content="짠! 라운지 사용 설명서 — 링크 하나로 회식이 게임이 됩니다. 3단계 시작법, 게임 10종, 자주 쓰는 기능을 한 장으로.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BB%3C/text%3E%3C/svg%3E">
+<title>짠! 라운지 사용 설명서 — 링크 하나로 회식이 게임이 됩니다</title>
+<style>
+:root{
+  --cream:#FFF7EC; --cream2:#FFEFDD; --ink:#241E50; --ink2:#3B3470; --muted:#6B6494;
+  --line:rgba(36,30,80,.10); --white:#fff;
+  --amber:#F59E0B; --amber2:#FBBF24; --rose:#F43F5E; --sky:#0EA5E9; --violet:#7C3AED; --mint:#10B981;
+  --shadow:0 10px 26px rgba(60,40,110,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(620px 380px at 6% -6%, rgba(251,191,36,.30), transparent 62%),
+    radial-gradient(560px 360px at 98% 4%, rgba(56,189,248,.22), transparent 62%),
+    radial-gradient(680px 420px at 50% 100%, rgba(244,63,94,.16), transparent 64%),
+    linear-gradient(170deg,#FFF9F0 0%,#FFF3E3 52%,#FFEDE9 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  line-height:1.5; -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+body::before{ /* 은은한 파티 도트 */
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(124,58,237,.10) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.wrap{position:relative; z-index:1; width:100%; max-width:760px; margin:0 auto; padding:0 0 calc(96px + env(safe-area-inset-bottom,0px))}
+img{max-width:100%}
+a{color:inherit}
+button{font-family:inherit; cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; overflow:hidden; padding:26px 18px 22px;
+  background:
+    radial-gradient(420px 260px at 88% -14%, rgba(251,191,36,.40), transparent 62%),
+    radial-gradient(360px 240px at 2% 12%, rgba(56,189,248,.26), transparent 62%),
+    radial-gradient(420px 300px at 50% 118%, rgba(244,63,94,.30), transparent 66%),
+    linear-gradient(165deg,#1F2150 0%,#2A1F5E 62%,#3A1F5A 100%);
+  color:#F8F8FF;
+  border-radius:0 0 30px 30px;
+  box-shadow:0 16px 40px rgba(40,25,90,.22);
+}
+.hero-in{max-width:724px;margin:0 auto;text-align:center}
+.hero .be{font-size:40px;line-height:1;display:inline-block;filter:drop-shadow(0 4px 14px rgba(245,158,11,.55));animation:float 3.6s ease-in-out infinite}
+.hero h1{
+  margin:8px 0 0; font-size:27px; line-height:1.24; letter-spacing:-.9px; font-weight:900;
+  background:linear-gradient(94deg,#FDE68A,#FDA4AF 52%,#7DD3FC); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero .sub{margin:7px 0 0; font-size:14px; color:#E2E6FF; font-weight:700; letter-spacing:-.2px}
+.chips{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:13px}
+.chip{font-size:11.5px; font-weight:800; color:#FFE9B8; padding:5px 10px; border-radius:999px;
+  background:rgba(245,158,11,.13); border:1px solid rgba(251,191,36,.38); letter-spacing:-.1px}
+.chip.b{color:#C9E9FF;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.36)}
+.chip.g{color:#B9F6DC;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.36)}
+.hero .nologin{margin:12px 0 0; font-size:12px; color:#A9B2DE; font-weight:700}
+.hero-cta{margin-top:16px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
+  border:0; border-radius:15px; padding:13px 18px; font-size:15px; font-weight:900; letter-spacing:-.3px;
+  transition:transform .12s ease, filter .12s ease}
+.btn:active{transform:scale(.975)}
+.btn-play{color:#2A1500; background:linear-gradient(96deg,#FDE68A,#FBBF24 55%,#F59E0B); box-shadow:0 8px 22px rgba(245,158,11,.42); flex:1 1 220px}
+.btn-copy{color:#fff; background:linear-gradient(96deg,#8B5CF6,#7C3AED); box-shadow:0 8px 22px rgba(124,58,237,.32); flex:1 1 160px}
+
+/* ---------- 공통 섹션 ---------- */
+main{padding:0 14px}
+section{margin-top:26px}
+.sec-head{display:flex; align-items:center; gap:9px; margin:0 2px 11px}
+.sec-head .si{width:34px; height:34px; flex:0 0 34px; border-radius:11px; display:grid; place-items:center; font-size:17px;
+  background:#fff; border:1px solid var(--line); box-shadow:0 4px 12px rgba(60,40,110,.08)}
+.sec-head h2{margin:0; font-size:18.5px; font-weight:900; letter-spacing:-.6px}
+.sec-head .tag{margin-left:auto; font-size:10.5px; font-weight:800; color:var(--muted);
+  background:rgba(36,30,80,.05); border:1px solid var(--line); padding:3px 8px; border-radius:999px; white-space:nowrap}
+.card{background:var(--white); border:1px solid var(--line); border-radius:20px; padding:15px; box-shadow:var(--shadow)}
+.card + .card{margin-top:10px}
+.lead{margin:0 0 2px; font-size:13.5px; color:var(--muted); font-weight:700; letter-spacing:-.2px}
+
+/* ---------- 3단계 ---------- */
+.steps{display:grid; gap:10px}
+.step{position:relative; display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:start;
+  background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px; box-shadow:var(--shadow)}
+.step .no{width:44px; height:44px; border-radius:15px; display:grid; place-items:center; font-size:19px; font-weight:900;
+  color:#fff; letter-spacing:-.5px; box-shadow:0 6px 16px rgba(60,40,110,.16)}
+.step:nth-child(1) .no{background:linear-gradient(150deg,#FBBF24,#F59E0B)}
+.step:nth-child(2) .no{background:linear-gradient(150deg,#38BDF8,#0284C7)}
+.step:nth-child(3) .no{background:linear-gradient(150deg,#FB7185,#E11D48)}
+.step .who{font-size:11px; font-weight:900; letter-spacing:.2px; color:var(--muted)}
+.step h3{margin:1px 0 5px; font-size:16px; font-weight:900; letter-spacing:-.4px}
+.step .what{margin:0; font-size:13.5px; color:var(--ink2); font-weight:600; line-height:1.55; letter-spacing:-.15px}
+.step .what b{color:var(--ink); font-weight:900}
+.step .mini{margin-top:8px; display:inline-flex; flex-wrap:wrap; gap:5px}
+.kbd{font-size:11.5px; font-weight:800; color:#3B2A00; background:#FFF1D2; border:1px solid #F6D48A;
+  padding:3px 8px; border-radius:8px; letter-spacing:-.1px}
+.kbd.blue{color:#062E44; background:#E4F6FF; border-color:#A9DFF7}
+.kbd.pink{color:#4A0716; background:#FFE8EC; border-color:#FBC2CC}
+.note{margin-top:10px; padding:11px 13px; border-radius:15px; font-size:12.5px; font-weight:700; line-height:1.5;
+  background:#FFF4E2; border:1px solid #F7D9A6; color:#6B4306; letter-spacing:-.15px}
+.note b{font-weight:900}
+
+/* ---------- 링크 규칙 표 ---------- */
+.rules{display:grid; gap:8px}
+.rule{display:grid; grid-template-columns:26px 1fr auto; gap:10px; align-items:center;
+  background:#fff; border:1px solid var(--line); border-radius:15px; padding:11px 12px; box-shadow:0 4px 14px rgba(60,40,110,.06)}
+.rule .ri{font-size:16px; text-align:center}
+.rule .rt{font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.2px}
+.rule .rt small{display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:-.1px}
+.rule .rv{font-size:11.5px; font-weight:900; padding:4px 8px; border-radius:999px; white-space:nowrap; letter-spacing:-.1px}
+.rv.new{color:#7C2D12; background:#FFE9D6; border:1px solid #FBC79B}
+.rv.same{color:#065F46; background:#DCFCE7; border:1px solid #A7E8C4}
+.rv.guest{color:#3730A3; background:#E7E7FF; border:1px solid #C3C2FB}
+.warn{margin-top:10px; padding:13px; border-radius:16px; background:#FFF0F1; border:1.5px solid #F8BCC3;
+  color:#8A1024; font-size:13px; font-weight:700; line-height:1.55; letter-spacing:-.2px}
+.warn b{font-weight:900}
+
+/* ---------- 게임 목록 ---------- */
+.group-top{display:flex; align-items:center; gap:7px; margin:14px 2px 8px; font-size:13px; font-weight:900; color:var(--ink2); letter-spacing:-.2px}
+.group-top .cnt{font-size:11px; font-weight:800; color:#fff; background:linear-gradient(120deg,#7C3AED,#4F46E5); padding:2px 7px; border-radius:999px}
+.group-top:first-of-type{margin-top:2px}
+.games{display:grid; gap:8px}
+.game{display:grid; grid-template-columns:40px 1fr; gap:10px; align-items:center;
+  background:#fff; border:1px solid var(--line); border-radius:15px; padding:10px 12px; box-shadow:0 4px 14px rgba(60,40,110,.06)}
+.game .gi{width:40px; height:40px; border-radius:13px; display:grid; place-items:center; font-size:20px; background:var(--cream2); border:1px solid #F4E1C2}
+.game .gt{font-size:13.5px; font-weight:900; letter-spacing:-.3px; margin:0; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.game .gt .n{font-size:10.5px; font-weight:900; color:#7C3AED; background:#F1EBFE; border:1px solid #DDD0FB; padding:1px 6px; border-radius:6px}
+.game .gs{margin:2px 0 0; font-size:12px; color:var(--muted); font-weight:600; letter-spacing:-.15px; line-height:1.45}
+
+/* ---------- 팁 ---------- */
+.tips{display:grid; gap:8px}
+.tip{display:grid; grid-template-columns:34px 1fr; gap:11px; align-items:start;
+  background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px; box-shadow:0 4px 14px rgba(60,40,110,.06)}
+.tip .ti{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:17px; background:#F4F1FF; border:1px solid #E3DBFF}
+.tip h3{margin:0 0 3px; font-size:13.5px; font-weight:900; letter-spacing:-.25px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.tip h3 .who{font-size:10px; font-weight:800; color:#B45309; background:#FFF1D2; border:1px solid #F6D48A; padding:1px 6px; border-radius:999px}
+.tip p{margin:0; font-size:12.5px; color:var(--ink2); font-weight:600; line-height:1.5; letter-spacing:-.15px}
+.tip p b{font-weight:900; color:var(--ink)}
+
+/* ---------- FAQ ---------- */
+.faq{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-child{border-top:0}
+.faq summary{list-style:none; cursor:pointer; padding:13px 14px; font-size:13.5px; font-weight:800; letter-spacing:-.2px;
+  display:flex; gap:8px; align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{color:#7C3AED; font-weight:900; font-size:12px}
+.faq summary .arw{margin-left:auto; color:var(--muted); font-size:11px; transition:transform .18s ease}
+.faq details[open] summary .arw{transform:rotate(180deg)}
+.faq .ans{margin:0; padding:0 14px 14px 34px; font-size:12.5px; color:var(--ink2); font-weight:600; line-height:1.6; letter-spacing:-.15px}
+.faq .ans b{font-weight:900; color:var(--ink)}
+
+/* ---------- 공유 ---------- */
+.share{background:linear-gradient(158deg,#2A2460,#3B1F5C 62%,#4A1F52); color:#F6F5FF; border-radius:22px;
+  padding:18px 15px; box-shadow:0 16px 34px rgba(45,25,95,.26); border:1px solid rgba(255,255,255,.14)}
+.share h2{margin:0; font-size:17.5px; font-weight:900; letter-spacing:-.5px}
+.share p{margin:5px 0 0; font-size:12.5px; color:#C8CBEA; font-weight:700; letter-spacing:-.15px}
+.share .btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:13px}
+.share .btn-play{flex:1 1 100%;}
+.share .btn-copy{flex:1 1 100%; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.30); box-shadow:none; color:#fff}
+.urlbox{margin-top:10px; padding:9px 11px; border-radius:11px; background:rgba(0,0,0,.26);
+  border:1px solid rgba(255,255,255,.16); font-size:11.5px; color:#B9BCE4; font-weight:700;
+  word-break:break-all; line-height:1.45; -webkit-user-select:all; user-select:all}
+footer{margin:26px 14px 0; padding-bottom:8px; text-align:center; font-size:11.5px; color:var(--muted); font-weight:700; line-height:1.7; letter-spacing:-.1px}
+footer b{color:var(--ink2)}
+
+/* ---------- 하단 고정 CTA ---------- */
+.sticky{position:fixed; left:0; right:0; bottom:0; z-index:30; padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));
+  background:rgba(255,249,240,.90); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); display:flex; gap:8px; align-items:center; justify-content:center}
+.sticky .inner{display:flex; gap:8px; width:100%; max-width:732px}
+.sticky .btn{padding:12px 14px; font-size:14px; border-radius:14px; flex:1 1 0; min-width:0; white-space:nowrap}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed; left:50%; bottom:calc(76px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,14px);
+  z-index:60; max-width:calc(100% - 32px); padding:11px 16px; border-radius:14px;
+  background:#241E50; color:#fff; font-size:13px; font-weight:800; letter-spacing:-.2px; text-align:center;
+  box-shadow:0 12px 28px rgba(30,20,70,.34); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.hero .be{animation:none} *{transition:none !important}}
+
+/* ---------- 데스크톱 ---------- */
+@media (min-width:640px){
+  .hero{padding:34px 22px 28px; border-radius:0 0 34px 34px}
+  .hero h1{font-size:33px}
+  .hero .sub{font-size:15.5px}
+  main{padding:0 22px}
+  .steps{grid-template-columns:1fr 1fr 1fr}
+  .step{grid-template-columns:1fr; gap:9px}
+  .step .no{width:42px; height:42px}
+  .games{grid-template-columns:1fr 1fr; gap:9px}
+  .tips{grid-template-columns:1fr 1fr}
+  .share .btns .btn-play{flex:1 1 200px}
+  .share .btns .btn-copy{flex:0 1 190px}
+  .sticky{bottom:18px; left:50%; right:auto; transform:translateX(-50%); width:min(760px,calc(100% - 40px));
+    border-radius:18px; border:1px solid var(--line); box-shadow:0 12px 30px rgba(60,40,110,.16)}
+  .wrap{padding-bottom:110px}
+  .toast{bottom:96px}
+}
+/* 아주 좁은 화면(320px) */
+@media (max-width:359px){
+  .hero h1{font-size:23px}
+  .hero .be{font-size:34px}
+  .step{grid-template-columns:38px 1fr; gap:9px; padding:12px}
+  .step .no{width:38px; height:38px; font-size:17px; border-radius:12px}
+  .rule{grid-template-columns:22px 1fr; row-gap:6px}
+  .rule .rv{grid-column:2; justify-self:start}
+  .game{grid-template-columns:34px 1fr; gap:9px; padding:9px 10px}
+  .game .gi{width:34px; height:34px; font-size:17px; border-radius:11px}
+  .sticky .btn{font-size:12.5px; padding:11px 8px}
+  .sec-head h2{font-size:17px}
+  .faq .ans{padding-left:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-in">
+      <span class="be" aria-hidden="true">🍻</span>
+      <h1>짠! 라운지<br>사용 설명서</h1>
+      <p class="sub">링크 하나로, 회식이 게임이 됩니다</p>
+      <div class="chips" aria-label="주요 특징">
+        <span class="chip">게임 10종</span>
+        <span class="chip b">로그인 없음</span>
+        <span class="chip g">설치 없음</span>
+        <span class="chip b">각자 폰 대결</span>
+      </div>
+      <p class="nologin">앱 설치 · 회원가입 · 코드 입력 전부 필요 없어요</p>
+      <div class="hero-cta">
+        <a class="btn btn-play" href="./">🎮 짠! 라운지 바로 열기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 3단계 ============ -->
+    <section id="start">
+      <div class="sec-head"><span class="si">⚡</span><h2>3단계면 끝</h2><span class="tag">30초</span></div>
+      <p class="lead">방장 폰 하나만 준비하면 됩니다.</p>
+      <div class="steps" style="margin-top:10px">
+        <article class="step">
+          <div class="no">1</div>
+          <div>
+            <div class="who">👑 방장</div>
+            <h3>링크 열기 → QR 보기</h3>
+            <p class="what">링크를 열면 바로 <b>방장</b>이 되고 새 방이 만들어져요. 큰 <b>📱 동료 초대 QR 보기</b> 버튼만 누르면 끝.</p>
+            <div class="mini"><span class="kbd">📱 동료 초대 QR 보기</span></div>
+          </div>
+        </article>
+        <article class="step">
+          <div class="no">2</div>
+          <div>
+            <div class="who">🙋 참가자</div>
+            <h3>QR 찍고 입장</h3>
+            <p class="what">폰 <b>기본 카메라</b>로 QR을 찍고, 이모지·닉네임만 고른 뒤 <b>🎉 입장하기</b>. 코드 입력은 없어요.</p>
+            <div class="mini"><span class="kbd blue">🎉 입장하기</span></div>
+          </div>
+        </article>
+        <article class="step">
+          <div class="no">3</div>
+          <div>
+            <div class="who">🍻 다 같이</div>
+            <h3>게임 고르고 대결</h3>
+            <p class="what">게임을 고르면 각자 폰에서 시작. 점수는 <b>실시간</b>으로 모이고, 전광판에서 순위와 <b>🎲 꼴찌 미션</b>까지.</p>
+            <div class="mini"><span class="kbd pink">📺 전광판</span><span class="kbd pink">🎲 꼴찌 미션</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="note">💡 <b>초대는 꼭 QR로!</b> 기본 링크를 단톡방에 그냥 붙이면 사람마다 <b>각자 다른 방</b>이 열립니다.</p>
+    </section>
+
+    <!-- ============ 링크 규칙 ============ -->
+    <section id="room">
+      <div class="sec-head"><span class="si">🔗</span><h2>링크 접속 규칙</h2><span class="tag">헷갈리기 쉬운 부분</span></div>
+      <p class="lead">같은 링크라도 여는 방식에 따라 방이 달라져요.</p>
+      <div class="rules" style="margin-top:10px">
+        <div class="rule">
+          <span class="ri" aria-hidden="true">🆕</span>
+          <span class="rt">기본 주소로 열기<small>접속한 사람마다 새 방이 하나씩</small></span>
+          <span class="rv new">새 방 JJAN-XXXX</span>
+        </div>
+        <div class="rule">
+          <span class="ri" aria-hidden="true">🔄</span>
+          <span class="rt">같은 탭에서 새로고침<small>방·참가자·점수가 그대로 이어짐</small></span>
+          <span class="rv same">그대로 유지</span>
+        </div>
+        <div class="rule">
+          <span class="ri" aria-hidden="true">📷</span>
+          <span class="rt">방장의 초대 QR로 열기<small>#room=… 링크는 그 방으로 바로 입장</small></span>
+          <span class="rv guest">게스트 입장</span>
+        </div>
+        <div class="rule">
+          <span class="ri" aria-hidden="true">🔁</span>
+          <span class="rt">다른 방이 필요할 때<small>설정 → 새 방 만들기 (QR도 새로 발급)</small></span>
+          <span class="rv new">새 코드 발급</span>
+        </div>
+      </div>
+      <p class="warn">⚠️ <b>“다들 방이 따로 열렸어요”</b> — 기본 링크는 접속자마다 새 방을 만듭니다. 방장이 <b>📱 동료 초대 QR</b>을 보여주고, 참가자는 그 QR로 들어와야 같은 방입니다.</p>
+    </section>
+
+    <!-- ============ 게임 10종 ============ -->
+    <section id="games">
+      <div class="sec-head"><span class="si">🎮</span><h2>게임 10종</h2><span class="tag">한 줄 규칙</span></div>
+      <p class="lead">게임을 고르면 큰 제목·한 줄 규칙·시작 버튼만 나와요. 2초면 시작.</p>
+
+      <div class="group-top"><span>📱 각자 폰</span><span class="cnt">6종</span><span style="font-weight:700;color:var(--muted);font-size:11.5px">— 각자 폰에서 점수 겨루기</span></div>
+      <div class="games">
+        <article class="game"><span class="gi" aria-hidden="true">⚡</span><div><p class="gt"><span class="n">1</span>맥주 원샷 연타 배틀</p><p class="gs">7초 동안 잔을 연타! 총 터치 횟수 승부</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">🍺</span><div><p class="gt"><span class="n">2</span>황금비율 소맥 제조기</p><p class="gs">소주 30% → 맥주 92%, 두 번의 홀드로 완성</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">⏱️</span><div><p class="gt"><span class="n">3</span>눈치 타이머 5.00초</p><p class="gs">숫자가 사라져도 5.00초에 정지! 오차 승부</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">🥂</span><div><p class="gt"><span class="n">4</span>건배! 순발력 잔 들기</p><p class="gs">민트색이 번쩍이면 바로 터치, 3라운드 평균</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">🍾</span><div><p class="gt"><span class="n">5</span>병뚜껑 날리기 샷</p><p class="gs">파워를 멈춰 92m 골드존에! 2회 도전</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">🎯</span><div><p class="gt"><span class="n">6</span>네온 포차 룰렛 다트</p><p class="gs">회전판에 3발, 고득점 칸을 노려라</p></div></article>
+      </div>
+
+      <div class="group-top"><span>🍻 다같이</span><span class="cnt">4종</span><span style="font-weight:700;color:var(--muted);font-size:11.5px">— 방장 폰에서 진행</span></div>
+      <div class="games">
+        <article class="game"><span class="gi" aria-hidden="true">🔫</span><div><p class="gt"><span class="n">7</span>네온 러시안 룰렛</p><p class="gs">10칸에 실탄 1발, 방아쇠를 당겨 살아남기</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">💣</span><div><p class="gt"><span class="n">8</span>시한폭탄 돌리기</p><p class="gs">1~3번 누르고 다음 사람에게, 터지면 탈락</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">⚖️</span><div><p class="gt"><span class="n">9</span>회식 밸런스 눈치게임</p><p class="gs">5라운드 비밀 투표, 다수결 맞히면 +20점</p></div></article>
+        <article class="game"><span class="gi" aria-hidden="true">🎡</span><div><p class="gt"><span class="n">10</span>회식 룰렛 지목왕</p><p class="gs">지목된 사람 탈락, 최후의 1인 승리</p></div></article>
+      </div>
+    </section>
+
+    <!-- ============ 팁 ============ -->
+    <section id="tips">
+      <div class="sec-head"><span class="si">✨</span><h2>자주 쓰는 기능 · 팁</h2></div>
+      <div class="tips">
+        <article class="tip"><span class="ti" aria-hidden="true">🍻</span><div><h3>건배 타임! <span class="who">방장 전용</span></h3><p>방장이 누르면 <b>모든 폰에 동시에</b> 2.5초 건배 연출 + 건배사가 터져요. 분위기 전환용.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">🤖</span><div><h3>혼자 연습(AI)</h3><p>방장 배너의 <b>🤖 혼자 연습(AI)</b>를 켜면 빈자리를 AI가 채워 줍니다. 사람이 모이기 전 워밍업에.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">🔊</span><div><h3>사운드 · 진동 ON/OFF</h3><p>오른쪽 위 <b>🔊 / 🔇</b> 하나로 효과음과 진동을 함께 끕니다. 조용한 곳에서는 미리 꺼 두세요.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">📡</span><div><h3>실시간 동기화</h3><p>점수는 각자 폰에서 올라오고 <b>1~2초면 반영</b>. 상단 <b>🟢 실시간 연결됨</b> 배지가 기준이고, 응답이 늦으면 자동으로 다시 시도해요.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">📱</span><div><h3>한 폰 · 혼자 연습 모드</h3><p>폰 하나를 돌려쓰려면 <b>⚙️ → 📱 한 폰</b>. 연습만 하려면 <b>🎮 혼자 연습</b>으로 바꾸면 됩니다.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">🏆</span><div><h3>점수 규칙</h3><p>시상식에서 <b>1등 +100 · 2등 +70 · 3등 +50 · 참가 +20</b>. 같은 게임은 한 번만 반영되고, 확정은 방장이 해요.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">👥</span><div><h3>참가자 최대 8명</h3><p>닉네임·이모지는 내 칩의 <b>✏️</b>로 언제든 변경. 한 폰에서 여러 명을 추가할 수도 있어요.</p></div></article>
+        <article class="tip"><span class="ti" aria-hidden="true">🎲</span><div><h3>꼴찌 미션 · 1등 혜택</h3><p>전광판과 시상식에서 <b>🎲</b>를 누르면 1초 만에 미션·혜택을 뽑아 줍니다. 건전한 회식용!</p></div></article>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+      <div class="sec-head"><span class="si">🙋</span><h2>이럴 땐?</h2></div>
+      <div class="faq">
+        <details>
+          <summary><span class="q">Q</span>친구가 “방을 찾을 수 없어요”라고 해요<span class="arw">▼</span></summary>
+          <p class="ans">초대 링크가 오래됐거나 PIN이 달라요. 방장이 <b>📱 동료 초대 QR 보기</b>를 다시 눌러 <b>새 QR</b>을 보여주면 됩니다.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>링크를 단톡방에 뿌렸는데 다들 따로 놀아요<span class="arw">▼</span></summary>
+          <p class="ans">기본 링크는 <b>접속할 때마다 새 방</b>을 만듭니다. 방장이 QR을 보여주고, 참가자는 <b>그 QR로</b> 들어와야 한 방이 돼요.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>게임 중에 새로고침했어요<span class="arw">▼</span></summary>
+          <p class="ans">같은 탭이면 <b>같은 방·같은 진행</b> 그대로 이어집니다. 다만 앱을 닫았다가 링크를 다시 열면 새 방이 열려요.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>점수가 늦게 올라와요<span class="arw">▼</span></summary>
+          <p class="ans">상단 <b>🟢 실시간 연결됨</b>을 확인해 주세요. 잠깐 끊겨도 자동으로 다시 시도하고, 그동안 점수는 폰에 남아 있어요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 공유 ============ -->
+    <section id="share">
+      <div class="share">
+        <h2>🎉 이제 회식에서 바로</h2>
+        <p>이 설명서 링크도 함께 보내면 준비 끝.</p>
+        <div class="btns">
+          <a class="btn btn-play" href="./">🎮 짠! 라운지 바로 열기</a>
+          <button class="btn btn-copy" type="button" data-copy>🔗 설명서 링크 복사</button>
+        </div>
+        <div class="urlbox" id="guideUrl">https://jinhocha83-hue.github.io/jjan-lounge/guide.html</div>
+      </div>
+    </section>
+
+    <footer>
+      <b>🍻 짠! 라운지</b> · 3040 직장인 회식 게임 10종<br>
+      과한 음주 강요는 금지 🚫 · 즐겁고 건전한 회식을 위해
+    </footer>
+  </main>
+</div>
+
+<div class="sticky">
+  <div class="inner">
+    <a class="btn btn-play" href="./">🎮 바로 열기</a>
+    <button class="btn btn-copy" type="button" data-copy>🔗 링크 복사</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var GUIDE_URL = 'https://jinhocha83-hue.github.io/jjan-lounge/guide.html';
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copied() { toast('설명서 링크를 복사했습니다 ✅'); }
+  function manual() { toast('아래 주소를 길게 눌러 복사해 주세요'); }
+
+  function copyGuide() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(GUIDE_URL).then(copied).catch(function () {
+        if (legacyCopy(GUIDE_URL)) copied(); else manual();
+      });
+      return;
+    }
+    if (legacyCopy(GUIDE_URL)) copied(); else manual();
+  }
+
+  var btns = document.querySelectorAll('[data-copy]');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function (e) { e.preventDefault(); copyGuide(); });
+  }
+})();
+</script>
+</body>
+</html>
