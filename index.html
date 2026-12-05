@@ -167,6 +167,15 @@ button{cursor:pointer}
 .rb-count{font-size:11.5px;color:#CBD5E1;font-weight:700;margin-top:7px}
 .rb-count b{color:#FDE68A;font-weight:900}
 .rb-me{display:flex;align-items:center;gap:8px;margin-top:8px}
+/* ---------- 공유 주의 배너 (방장 화면 · 기본 링크 금지) ---------- */
+.sharewarn{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-top:9px;
+  padding:9px 11px;border-radius:14px;text-align:left;
+  background:linear-gradient(120deg,rgba(244,63,94,.24),rgba(245,158,11,.20));
+  border:1.5px solid rgba(251,113,133,.65);box-shadow:0 6px 18px rgba(244,63,94,.20)}
+.sharewarn .swi{font-size:19px;line-height:1}
+.sharewarn .swt{font-size:11.5px;font-weight:700;line-height:1.5;color:#FFE4E6;letter-spacing:-.15px;word-break:keep-all}
+.sharewarn .swt b{color:#FFF;font-weight:900}
+@media (max-width:340px){.sharewarn .swt{font-size:11px}}
 .mechip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
   border-radius:999px;padding:7px 11px;color:#E2E8F0;font-size:12px;font-weight:800;max-width:54%;min-height:34px}
 .mechip:active{transform:scale(.96)}
@@ -586,6 +595,10 @@ body.modal-open .toast-wrap{bottom:auto;top:calc(80px + env(safe-area-inset-top,
       <div class="rb-count" id="rbCount">현재 <b>1</b>명 참여 중</div>
       <div class="rbm-cheer"><button class="btn hostonly" id="btnCheer" title="모든 참가자 폰에 건배 연출을 보냅니다">🍻 건배 타임!</button></div>
       <button class="btn btn-amber btn-lg btn-block" id="btnInviteQR">📱 동료 초대 QR 보기</button>
+      <div class="sharewarn hostonly" id="shareWarn" role="note">
+        <span class="swi" aria-hidden="true">⚠️</span>
+        <span class="swt"><b>기본 링크 공유 금지!</b> 기본 주소를 그냥 보내면 각자 <b>새 방</b>이 열려요. 동료는 꼭 위 <b>📱 초대 QR</b>로 입장시키세요.</span>
+      </div>
       <div class="rb-me">
         <button class="mechip" id="meChip" aria-label="내 닉네임 바꾸기"><span class="e" id="meChipEmoji">🍺</span><span class="n" id="meChipName">나</span><span class="pencil">✏️</span></button>
         <label class="aichip hidden" id="aiChip"><input type="checkbox" id="aiToggle"><span class="sw"></span><span>🤖 혼자 연습(AI)</span></label>
@@ -5452,7 +5465,7 @@ function openQRModal() {
     '<div class="qrbox" style="margin-top:2px">' + qr + '</div>' +
     '<div class="center" style="font-size:13px;font-weight:900;color:#FDE68A">🔒 ' + esc(S.room) + ' · PIN ' + esc(S.pin) + '</div>' +
     '<div class="inviteurl">' + esc(url) + '</div>' +
-    '<p class="hint">QR이 안 되면 아래 링크를 단톡방에 붙여넣어도 됩니다.</p>' +
+    '<p class="hint" style="color:#FDE68A;font-weight:700">⚠️ <b>기본 주소(jinhocha83-hue.github.io/jjan-lounge/)를 공유하면 각자 새 방이 열립니다.</b><br>꼭 이 QR로 입장시키고, 링크가 필요하면 아래 <b>초대 링크</b>만 보내세요.</p>' +
     (location.protocol === 'file:'
       ? '<p class="hint" style="color:#FBBF24">지금은 파일로 열려 있어 링크가 친구 폰에서 열리지 않습니다. 배포한 주소로 접속해 주세요.</p>'
       : '');
@@ -5461,7 +5474,7 @@ function openQRModal() {
     sub: '같은 회식 테이블에서 바로 스캔',
     body: body,
     actions: [
-      { label: '🔗 링크 복사', cls: 'btn-amber', keepOpen: true, onClick: function () { copyText(url, '초대 링크를 복사했습니다.'); } },
+      { label: '🔗 초대 링크 복사', cls: 'btn-amber', keepOpen: true, onClick: function () { copyText(url, '초대 링크(이 방 전용)를 복사했습니다.'); } },
       { label: '닫기', cls: 'btn-ghost' }
     ]
   });
